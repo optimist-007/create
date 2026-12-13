@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Travel · Creative side</title>
+<meta name="claude:search" content="A travel diaries page in the same dark cinema look as the reviews. It opens on a departures board beside a moving night-flight drawing, counts the trips, stops and photos, shows each trip's route as pins on a dotted line, keeps every trip as a postcard that flips to a written side, and gathers favourite spots and tips from all trips. A button picks a trip at random.">
+<meta name="description" content="Travel diaries: postcards from the places I have been.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Caveat:wght@600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/postcard.css">
+<script src="assets/lively.js" defer></script>
+<style>
+/* Same colours and fonts as the Reviews page; Caveat stays for handwriting on the postcards */
+:root{color-scheme:dark;--bg:#140d12;--bar:rgba(20,13,18,.92);--ink:#f6ece4;--muted:#bda9a6;--line:rgba(246,236,228,.14);--soft:rgba(246,236,228,.08);--accent:#f2b84b;--on-accent:#1b1016;--red:#e2455a;--blue:#4f7fd1;--card:#1d1219;--title:"Abril Fatface",Georgia,serif;--body:"DM Sans",system-ui,sans-serif;--hand:"Caveat",cursive;--brand-font:400 22px/1 var(--title)}
+body{background:var(--bg);color:var(--ink);font-family:var(--body)}
+section{margin-top:64px}
+h2{font:400 clamp(30px,4vw,44px)/1.05 var(--title);margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 22px}
+
+/* Hero: a departures board beside a night flight */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:36px;align-items:center;padding:40px 0 10px;margin:0}
+.board{padding:28px 30px 30px;border:2px solid var(--accent);border-radius:18px;background:#1d1219;box-shadow:0 0 40px rgba(242,184,75,.12)}
+.board small{display:flex;align-items:center;gap:10px;color:var(--accent);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:13px}
+.board small:before{content:"";width:9px;height:9px;border-radius:50%;background:#5fd38a;box-shadow:0 0 10px #5fd38a;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+.board h1{font:400 clamp(44px,7vw,82px)/1 var(--title);margin:10px 0 0}
+.board p{color:var(--muted);margin:14px 0 0;max-width:44ch;font-size:17px}
+.flaps{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.flap{display:grid;justify-items:center;gap:4px;min-width:84px;padding:10px 12px;border-radius:10px;background:#0d080b;border:1px solid var(--line)}
+.flap b{font:400 30px/1 var(--title);color:var(--accent);font-variant-numeric:tabular-nums}
+.flap span{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.go{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--red);color:#fff;text-decoration:none;font-weight:700;border:0;font:700 16px/1 var(--body);cursor:pointer}
+.go.alt{background:transparent;color:var(--ink);border:1.5px solid var(--accent)}
+.go:focus-visible,.sky:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.sky{all:unset;cursor:pointer;display:block;border-radius:18px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.sky svg{display:block;width:100%;height:auto}
+.sky .tw{animation:tw 2.4s ease-in-out infinite}
+.sky .tw:nth-child(3n){animation-delay:.8s}.sky .tw:nth-child(3n+1){animation-delay:1.6s}
+@keyframes tw{50%{opacity:.25}}
+.sky .cloud{animation:drift 26s linear infinite}
+.sky .cloud.c2{animation-duration:38s;animation-delay:-12s}
+@keyframes drift{from{transform:translateX(-160px)}to{transform:translateX(760px)}}
+.sky .globe{transform-origin:300px 420px;animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Routes: each trip's stops as pins on a dotted line */
+.routes{display:grid;gap:16px}
+.route{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:18px;align-items:center;padding:18px 20px;border-radius:14px;background:#1d1219;border:1px solid var(--line)}
+.route .name small{display:block;color:var(--accent);font-weight:700;font-size:13px}
+.route .name b{font:400 20px/1.15 var(--title)}
+.line{position:relative;display:flex;justify-content:space-between;gap:10px;overflow-x:auto;padding:8px 4px 4px}
+.line:before{content:"";position:absolute;left:18px;right:18px;top:22px;border-top:3px dotted rgba(242,184,75,.55)}
+.stop{all:unset;cursor:pointer;position:relative;display:grid;justify-items:center;gap:8px;min-width:72px;text-align:center;font-size:14px}
+.stop i{display:grid;place-items:center;width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--red);box-shadow:0 0 0 4px var(--bg);transition:transform .2s}
+.stop i:after{content:"";width:10px;height:10px;border-radius:50%;background:#fff}
+.stop:hover i,.stop:focus-visible i{transform:rotate(-45deg) scale(1.18)}
+.stop:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:8px}
+
+/* Postcards on a dark page: the written side stays cream */
+.deck{margin-top:8px}
+.pc{aspect-ratio:4/3}
+/* Show only the side that faces you, so nothing on the other side shows through mirrored (some phones do that) */
+.pc .front,.pc .back{transition:visibility 0s linear .35s}
+.pc .back{visibility:hidden}
+.pc.flip .back{visibility:visible}
+.pc.flip .front{visibility:hidden}
+/* The written side */
+.pc .back{padding:0;background:#f6ece4;color:#2a1a22}
+.bk{position:relative;box-sizing:border-box;height:100%;display:flex;flex-direction:column;gap:8px;padding:16px 18px 14px;border:6px solid transparent;border-image:repeating-linear-gradient(45deg,#c8324a 0 12px,#f6ece4 12px 20px,#2a5aa8 20px 32px,#f6ece4 32px 40px) 6}
+.bk .stamp{position:absolute;right:14px;top:14px;width:58px;height:70px;padding:4px;background:#fff;border:2px dashed #c9b6ae;box-sizing:border-box}
+.bk .stamp img{display:block;width:100%;height:100%;object-fit:cover}
+.bk .pm{position:absolute;right:52px;top:58px;width:56px;height:56px;border:2px solid #2a5aa8;border-radius:50%;display:grid;place-items:center;color:#2a5aa8;font:700 13px/1 var(--body);opacity:.75}
+.bk small{color:#8a3247;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding-right:84px}
+.bk h3{margin:0;font:400 clamp(22px,2.6vw,28px)/1.08 var(--title);padding-right:84px}
+.bk .chips{display:flex;flex-wrap:wrap;gap:6px}
+.bk .chips span{padding:3px 10px;border-radius:999px;background:rgba(42,26,34,.08);font-size:13px;font-weight:700}
+.bk .msg2{flex:1;min-height:0;margin:2px 0 0;overflow-y:auto;font:600 21px/1.25 var(--hand);overscroll-behavior:contain;scrollbar-width:thin}
+.bk .acts2{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.bk .acts2 a{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:999px;background:#c8324a;color:#fff;text-decoration:none;font-weight:700;font-size:15px}
+.bk .turn{all:unset;cursor:pointer;min-height:42px;display:inline-flex;align-items:center;padding:0 6px;font-weight:700;font-size:15px;color:#2a1a22;text-decoration:underline;text-underline-offset:3px}
+.bk a:focus-visible,.bk .turn:focus-visible{outline:3px solid #2a5aa8;outline-offset:3px;border-radius:999px}
+.pc.spot .pc-in{animation:spot 1.4s ease}
+@keyframes spot{30%{box-shadow:0 0 0 6px var(--accent);border-radius:8px}}
+.blank{border-color:rgba(242,184,75,.4);color:var(--muted)}
+
+/* From the road: favourite spots and tips from every trip */
+.road{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
+.fav{position:relative;padding:22px 22px 24px;border-radius:14px;background:linear-gradient(160deg,#2a1820,#1d1219);border:1px solid rgba(242,184,75,.35)}
+.fav small{color:var(--accent);font-weight:700}
+.fav h3{font:400 24px/1.1 var(--title);margin:6px 0 2px}
+.fav em{color:var(--muted);font-style:normal;font-size:14px}
+.fav p{margin:12px 0 0}
+.tag{position:relative;padding:18px 20px 20px 34px;border-radius:6px 14px 14px 6px;background:#f6ece4;color:#2a1a22;font:700 21px/1.25 var(--hand)}
+.tag:before{content:"";position:absolute;left:12px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--bg);box-shadow:0 0 0 2px #c9b6ae}
+.tag small{display:block;font:700 12px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:#8a3247;margin-bottom:6px}
+.souv{margin:0;border-radius:14px;overflow:hidden;background:#1d1219;border:1px solid var(--line)}
+.souv img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.souv figcaption{padding:10px 14px;font:700 22px/1.2 var(--hand);color:var(--accent)}
+
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.sky{order:-1}.route{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.pc .front,.pc .back{transition:none}.sky *{animation:none!important}.board small:before{animation:none}}
+</style>
+</head>
+<body>
+<header class="rooms"><div class="wrap">
+ <a class="brand" href="index.html">Creative side</a>
+ <nav aria-label="Rooms"><a href="index.html">Reviews</a><a href="travel.html" aria-current="page">Travel</a><a href="gallery.html">Gallery</a><a href="podcast.html">Podcast</a><a href="kitchen.html">Kitchen</a></nav>
+</div></header>
+
+<main class="wrap">
+<section class="hero">
+ <div class="board">
+  <small>Now boarding</small>
+  <h1>Travel diaries</h1>
+  <p>Postcards from the places I have been. Turn one over to read it.</p>
+  <div class="flaps" id="flaps" aria-live="polite"></div>
+  <div class="acts"><a class="go" href="#cards">See the postcards</a><button class="go alt" type="button" id="surprise">Take me somewhere</button></div>
+ </div>
+ <button class="sky" type="button" id="sky" aria-label="Take me to a random trip">
+  <svg viewBox="0 0 600 420" aria-hidden="true">
+   <defs>
+    <linearGradient id="night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0710"/><stop offset=".7" stop-color="#2a1530"/><stop offset="1" stop-color="#4a2238"/></linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f2b84b" stop-opacity=".35"/><stop offset="1" stop-color="#f2b84b" stop-opacity="0"/></radialGradient>
+    <path id="flight" d="M40 300C140 120 330 70 560 150"/>
+   </defs>
+   <rect width="600" height="420" fill="url(#night)"/>
+   <g fill="#f6ece4">
+    <circle class="tw" cx="60" cy="50" r="2"/><circle class="tw" cx="140" cy="90" r="1.6"/><circle class="tw" cx="220" cy="36" r="2.2"/><circle class="tw" cx="300" cy="70" r="1.4"/>
+    <circle class="tw" cx="380" cy="28" r="2"/><circle class="tw" cx="450" cy="80" r="1.6"/><circle class="tw" cx="530" cy="44" r="2.2"/><circle class="tw" cx="100" cy="160" r="1.4"/>
+    <circle class="tw" cx="500" cy="190" r="1.8"/><circle class="tw" cx="250" cy="130" r="1.3"/>
+   </g>
+   <circle cx="500" cy="80" r="60" fill="url(#glow)"/><circle cx="500" cy="80" r="26" fill="#f6e3b8"/><circle cx="511" cy="72" r="24" fill="#1a0f19"/>
+   <g fill="#3a2440" opacity=".9"><path class="cloud" d="M0 120q10-18 30-12q10-16 30-6q22-2 22 18H0z"/><path class="cloud c2" d="M0 200q12-20 34-12q14-18 36-6q24 0 24 20H0z"/></g>
+   <use href="#flight" fill="none" stroke="#f2b84b" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round" opacity=".8"/>
+   <circle cx="40" cy="300" r="7" fill="#e2455a"/><circle cx="560" cy="150" r="7" fill="#e2455a"/>
+   <g>
+    <path d="M-16 0L14 -3L22 0L14 3ZM-2 -2L-10 -16L-4 -16L8 -2ZM-2 2L-10 16L-4 16L8 2ZM-14 -1L-20 -8L-16 -8L-9 -1ZM-14 1L-20 8L-16 8L-9 1Z" fill="#f6ece4"/>
+    <animateMotion dur="9s" repeatCount="indefinite" rotate="auto"><mpath href="#flight"/></animateMotion>
+   </g>
+   <g class="globe">
+    <circle cx="300" cy="420" r="150" fill="#1f6f6a"/>
+    <g fill="#2f8f6a"><path d="M200 330q30-30 70-14q20 18 0 40q-40 10-70-26z"/><path d="M330 300q40-6 60 20q-10 30-46 24q-24-14-14-44z"/><path d="M380 380q30 0 40 24q-20 16-44 4z"/><path d="M190 400q24-6 36 14q-14 14-36 6z"/></g>
+    <g fill="none" stroke="#f6ece4" stroke-opacity=".25" stroke-width="2"><ellipse cx="300" cy="420" rx="150" ry="60"/><ellipse cx="300" cy="420" rx="60" ry="150"/><ellipse cx="300" cy="420" rx="110" ry="150"/><path d="M150 420h300"/></g>
+   </g>
+   <g transform="translate(44 318)">
+    <rect x="8" y="-14" width="34" height="16" rx="6" fill="none" stroke="#8a5a3a" stroke-width="6"/>
+    <rect x="0" y="0" width="90" height="70" rx="10" fill="#c8324a"/>
+    <path d="M22 0v70M68 0v70" stroke="#8f1f33" stroke-width="5"/>
+    <circle cx="45" cy="26" r="12" fill="#f2b84b"/><rect x="50" y="42" width="26" height="16" rx="3" fill="#f6ece4" transform="rotate(-10 63 50)"/>
+   </g>
+   <g transform="translate(470 330) rotate(8)">
+    <rect width="96" height="50" rx="6" fill="#f6ece4"/><path d="M70 0v50" stroke="#c9b6ae" stroke-width="2" stroke-dasharray="4 4"/>
+    <text x="10" y="20" font-family="DM Sans,sans-serif" font-size="10" font-weight="700" fill="#8a3247">BOARDING</text>
+    <text x="10" y="38" font-family="Abril Fatface,serif" font-size="15" fill="#2a1a22">PASS</text>
+    <circle cx="83" cy="25" r="7" fill="#e2455a"/>
+   </g>
+  </svg>
+ </button>
+</section>
+
+<section aria-labelledby="routes-h"><h2 id="routes-h">The routes</h2><p class="sub">Every stop on every trip. Tap a pin to jump to its postcard.</p><div class="routes" id="routes"></div></section>
+
+<section id="cards" aria-labelledby="cards-h"><h2 id="cards-h">Postcards</h2><p class="sub">Tap the front of a card to turn it over.</p><div class="deck" id="deck"><p class="empty">Sorting the postcards…</p></div></section>
+
+<section id="road-sec" aria-labelledby="road-h" hidden><h2 id="road-h">From the road</h2><p class="sub">Favourite spots and small tips picked up along the way.</p><div class="road" id="road"></div></section>
+</main>
+
+<footer class="foot"><div class="wrap">
+ <span>Wish you were here.</span>
+ <nav aria-label="Rooms"><a href="index.html">Reviews</a><a href="travel.html">Travel</a><a href="gallery.html">Gallery</a><a href="podcast.html">Podcast</a><a href="kitchen.html">Kitchen</a></nav>
+</div></footer>
+
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const deck=$('deck');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(still)document.querySelectorAll('#sky animateMotion').forEach(a=>a.remove());
+let trips=[];
+const stopsOf=t=>t.stops||[];
+const places=t=>stopsOf(t).map(s=>s.place).filter(Boolean);
+function card(t,n){
+  const p=places(t),stamp=(stopsOf(t)[1]||stopsOf(t)[0]||{}).photos?.[0]||t.cover;
+  return '<div class="pc" id="trip-'+n+'"><div class="pc-in">'+
+   '<button class="front" type="button" aria-label="Turn over the postcard: '+esc(t.title)+'"><img src="'+esc(t.cover)+'" alt="" loading="lazy"><span class="hint">Tap to turn over</span><span class="greet"><small>Greetings from</small><b>'+esc(p.join(' · ')||t.title)+'</b></span></button>'+
+   '<div class="face back"><div class="bk"><span class="stamp"><img src="'+esc(stamp)+'" alt="" loading="lazy"></span>'+(t.year?'<span class="pm">'+esc(t.year)+'</span>':'')+
+   '<small>Postcard'+(t.year?' · '+esc(t.year):'')+'</small><h3>'+esc(t.title)+'</h3>'+(p.length?'<div class="chips">'+p.map(x=>'<span>'+esc(x)+'</span>').join('')+'</div>':'')+
+   '<p class="msg2">'+esc(t.summary)+'</p><div class="acts2"><a href="trip.html#'+esc(t.slug)+'">Read the full story</a><button class="turn" type="button">Turn back</button></div></div></div></div></div>';
+}
+function count(el,to){
+  if(still||!to){el.textContent=to;return}
+  let n=0;const step=()=>{n++;el.textContent=n;if(n<to)setTimeout(step,Math.max(40,500/to))};step();
+}
+function setFlip(pc,f){
+  pc.classList.toggle('flip',f);
+  pc.querySelector('.front').inert=f;pc.querySelector('.back').inert=!f;
+}
+function show(n,flip){
+  const pc=$('trip-'+n);if(!pc)return;
+  pc.scrollIntoView({behavior:still?'auto':'smooth',block:'center'});
+  pc.classList.remove('spot');void pc.offsetWidth;pc.classList.add('spot');
+  if(flip)setTimeout(()=>{setFlip(pc,true);pc.querySelector('.back a').focus({preventScroll:true})},still?0:600);
+  else pc.querySelector('.front').focus({preventScroll:true});
+}
+let last=-1;
+function surprise(){
+  if(!trips.length)return;
+  let n=Math.floor(Math.random()*trips.length);if(trips.length>1&&n===last)n=(n+1)%trips.length;last=n;
+  show(n,true);
+}
+fetch('content/travel.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+  trips=d.trips||[];
+  const stops=trips.reduce((a,t)=>a+stopsOf(t).length,0);
+  const photos=trips.reduce((a,t)=>a+stopsOf(t).reduce((b,s)=>b+(s.photos||[]).length,0),0);
+  $('flaps').innerHTML=[['Trips',trips.length],['Stops',stops],['Photos',photos]].map(([k,v])=>'<div class="flap"><b data-to="'+v+'">0</b><span>'+k+'</span></div>').join('');
+  $('flaps').querySelectorAll('b').forEach(b=>count(b,+b.dataset.to));
+  $('routes').innerHTML=trips.length?trips.map((t,n)=>'<div class="route"><div class="name"><small>'+esc(t.year)+'</small><b>'+esc(t.title)+'</b></div><div class="line">'+
+    places(t).map(p=>'<button class="stop" type="button" data-n="'+n+'"><i></i>'+esc(p)+'</button>').join('')+'</div></div>').join('')
+    :'<p class="empty">No trips yet.</p>';
+  deck.innerHTML=trips.map(card).join('')+'<div class="blank">The next postcard is on its way</div>';
+  deck.querySelectorAll('.pc .back').forEach(b=>b.inert=true);
+  const road=[];
+  trips.forEach(t=>{
+    if(t.favourite&&t.favourite.title)road.push('<div class="fav"><small>Favourite spot</small><h3>'+esc(t.favourite.title)+'</h3><em>'+esc(t.favourite.location||'')+'</em>'+(t.favourite.note?'<p>'+esc(t.favourite.note)+'</p>':'')+'</div>');
+    (t.tips||[]).forEach(tip=>road.push('<div class="tag"><small>Tip · '+esc(t.title)+'</small>'+esc(tip)+'</div>'));
+    if(t.souvenir&&t.souvenir.image)road.push('<figure class="souv"><img src="'+esc(t.souvenir.image)+'" alt="" loading="lazy"><figcaption>Souvenir: '+esc(t.souvenir.caption||'')+'</figcaption></figure>');
+  });
+  if(road.length){$('road').innerHTML=road.join('');$('road-sec').hidden=false}
+}).catch(()=>{deck.innerHTML='<p class="empty">The postcards could not load just now.</p>'});
+deck.addEventListener('click',e=>{
+  const pc=e.target.closest('.pc');if(!pc||e.target.closest('a'))return;
+  if(e.target.closest('.front')||e.target.closest('.turn')){
+    const f=!pc.classList.contains('flip');setFlip(pc,f);
+    (f?pc.querySelector('.back a'):pc.querySelector('.front')).focus();
+  }
+});
+$('routes').addEventListener('click',e=>{const b=e.target.closest('.stop');if(b)show(+b.dataset.n,false)});
+$('surprise').addEventListener('click',surprise);
+$('sky').addEventListener('click',surprise);
+}
+</script>
+</body>
+</html>

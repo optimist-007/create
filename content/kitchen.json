@@ -1,0 +1,128 @@
+{
+ "intro": "A small collection to start with. Every card opens to show what goes in and how it comes together.",
+ "shelves": [
+  {
+   "id": "everyday",
+   "num": "01 / The everyday",
+   "short": "Everyday cooking",
+   "title": "Everyday Cooking",
+   "text": "Comfort food, meals and dishes made at home."
+  },
+  {
+   "id": "baking",
+   "num": "02 / From the oven",
+   "short": "Baking notes",
+   "title": "Baking Notes",
+   "text": "Cakes, breads, cookies and sweet experiments."
+  },
+  {
+   "id": "experiments",
+   "num": "03 / The test kitchen",
+   "short": "Kitchen experiment",
+   "title": "Kitchen Experiments",
+   "text": "Trying, adjusting, tasting and learning."
+  },
+  {
+   "id": "favourites",
+   "num": "04 / Keepers",
+   "short": "Favourite flavours",
+   "title": "Favourite Flavours",
+   "text": "Recipes and combinations worth making again."
+  }
+ ],
+ "recipes": [
+  {
+   "demo": true,
+   "title": "Tomato & Herb Pasta",
+   "shelf": "everyday",
+   "time": "25 min",
+   "art": "pasta",
+   "label": "QUICK\nCOMFORT",
+   "summary": "A quick, comforting pasta with garlic, tomatoes, olive oil and fresh herbs.",
+   "ingredients": [
+    "200 g pasta",
+    "2 tomatoes, chopped",
+    "2 cloves garlic",
+    "1 tbsp olive oil",
+    "Fresh basil or coriander, salt and pepper"
+   ],
+   "method": [
+    "Cook pasta in salted water and keep a little pasta water.",
+    "Warm olive oil, soften garlic, then add tomatoes and season.",
+    "Toss pasta through the sauce with a splash of pasta water.",
+    "Finish with herbs. Adjust seasoning to taste."
+   ]
+  },
+  {
+   "demo": true,
+   "title": "Vanilla Tea Cake",
+   "shelf": "baking",
+   "time": "50 min",
+   "art": "cake",
+   "label": "BAKE\nDAY",
+   "summary": "A simple, soft tea cake for slow afternoons.",
+   "ingredients": [
+    "1½ cups flour",
+    "¾ cup sugar",
+    "½ cup softened butter",
+    "2 eggs",
+    "½ cup milk",
+    "1 tsp vanilla and 1 tsp baking powder"
+   ],
+   "method": [
+    "Heat oven to 175°C and grease a small cake tin.",
+    "Cream butter and sugar, then beat in eggs and vanilla.",
+    "Fold in flour and baking powder, alternating with milk.",
+    "Bake for 30 to 35 minutes, until a skewer comes out clean."
+   ]
+  },
+  {
+   "demo": true,
+   "title": "Banana Oat Pancakes",
+   "shelf": "favourites",
+   "time": "20 min",
+   "art": "pancake",
+   "label": "SLOW\nMORNINGS",
+   "summary": "A small stack for breakfast.",
+   "ingredients": [
+    "1 ripe banana",
+    "½ cup oats, ground",
+    "1 egg",
+    "¼ cup milk",
+    "½ tsp baking powder and a pinch of cinnamon"
+   ],
+   "method": [
+    "Mash banana and whisk with egg and milk.",
+    "Stir in ground oats, baking powder and cinnamon.",
+    "Cook small pancakes on a lightly greased pan over medium-low heat.",
+    "Serve with fruit or honey."
+   ]
+  },
+  {
+   "demo": true,
+   "title": "Roasted Pumpkin Soup",
+   "shelf": "experiments",
+   "time": "30 min",
+   "art": "soup",
+   "label": "COMFORT\nIN A BOWL",
+   "summary": "A cosy soup with a short ingredient list and an easy method.",
+   "ingredients": [
+    "2 cups pumpkin cubes",
+    "½ onion, sliced",
+    "1 garlic clove",
+    "1½ cups vegetable stock",
+    "1 tsp olive oil, salt and pepper"
+   ],
+   "method": [
+    "Roast pumpkin, onion and garlic with oil at 200°C until tender.",
+    "Blend with warm stock until smooth.",
+    "Simmer briefly and season to taste.",
+    "Serve warm with toasted bread."
+   ]
+  }
+ ],
+ "note": {
+  "quote": "A good recipe is a starting point. The best part is making it your own.",
+  "label": "Kitchen note no. 001"
+ }
+}

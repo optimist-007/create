@@ -1,0 +1,118 @@
+{
+ "note": "Sample episodes for now. Replace them with real ones; youtube takes a YouTube link, audio takes a file in assets/.",
+ "moods": {
+  "Daily life": [
+   "Friendship",
+   "Relationships",
+   "Family",
+   "Work & study",
+   "Everyday stories",
+   "Personal experiences"
+  ],
+  "Motivation": [
+   "Goals",
+   "Discipline",
+   "Confidence",
+   "Starting again",
+   "Learning & growth",
+   "Creative life"
+  ],
+  "Random": [
+   "Unexpected conversations",
+   "Curiosities",
+   "Light-hearted chats",
+   "Anything goes"
+  ]
+ },
+ "episodes": [
+  {
+   "title": "My first podcast · Motivation",
+   "category": "Motivation",
+   "topics": [
+    "Goals",
+    "Discipline",
+    "Confidence",
+    "Starting again",
+    "Learning & growth",
+    "Creative life"
+   ],
+   "youtube": "",
+   "description": "DEMO EPISODE. A sample to show where the first recording will go.",
+   "demo": true
+  },
+  {
+   "title": "Starting before you feel ready",
+   "category": "Motivation",
+   "topics": [
+    "Goals",
+    "Confidence",
+    "Starting again"
+   ],
+   "youtube": "",
+   "description": "DEMO EPISODE. A short conversation about beginning imperfectly, building confidence and taking the first step.",
+   "demo": true
+  },
+  {
+   "title": "Small steps, steady progress",
+   "category": "Motivation",
+   "topics": [
+    "Discipline",
+    "Learning & growth"
+   ],
+   "youtube": "",
+   "description": "DEMO EPISODE. A sample discussion about routines, consistency and making progress without rushing.",
+   "demo": true
+  },
+  {
+   "title": "A little life update",
+   "category": "Daily life",
+   "topics": [
+    "Friendship",
+    "Relationships",
+    "Family",
+    "Everyday stories",
+    "Personal experiences"
+   ],
+   "youtube": "",
+   "description": "DEMO EPISODE. A relaxed catch-up about ordinary days, friendships, family moments and small stories.",
+   "demo": true
+  },
+  {
+   "title": "Work, study and everything between",
+   "category": "Daily life",
+   "topics": [
+    "Work & study",
+    "Personal experiences",
+    "Everyday stories"
+   ],
+   "youtube": "",
+   "description": "DEMO EPISODE. A sample conversation about balancing responsibilities, learning and making space for yourself.",
+   "demo": true
+  },
+  {
+   "title": "Things we never plan to talk about",
+   "category": "Random",
+   "topics": [
+    "Unexpected conversations",
+    "Curiosities",
+    "Light-hearted chats",
+    "Anything goes"
+   ],
+   "youtube": "",
+   "description": "DEMO EPISODE. A playful collection of unexpected questions, curious thoughts and light-hearted tangents.",
+   "demo": true
+  },
+  {
+   "title": "A question, three opinions",
+   "category": "Random",
+   "topics": [
+    "Unexpected conversations",
+    "Curiosities",
+    "Anything goes"
+   ],
+   "youtube": "",
+   "description": "DEMO EPISODE. Pick a random question and follow the conversation wherever it wanders.",
+   "demo": true
+  }
+ ]
+}

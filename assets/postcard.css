@@ -1,0 +1,63 @@
+:root{color-scheme:light dark;--bg:light-dark(#efe9df,#1c1917);--bar:light-dark(rgba(239,233,223,.95),rgba(28,25,23,.95));--card:light-dark(#fffdf8,#2b2723);--ink:light-dark(#26211c,#f3ece2);--muted:light-dark(#6a6056,#c4b8a9);--line:light-dark(rgba(38,33,28,.16),rgba(243,236,226,.16));--soft:light-dark(rgba(38,33,28,.07),rgba(243,236,226,.08));--red:#c8372d;--blue:#2a5aa8;--accent:#c8372d;--on-accent:#fff;--title:"Lobster",cursive;--hand:"Caveat",cursive;--body:"Nunito",system-ui,sans-serif;--brand-font:400 26px/1 var(--title)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+
+/* Page heading */
+.intro-head{padding:52px 0 8px;text-align:center}
+.intro-head h1{font:400 clamp(48px,8vw,96px)/1 var(--title);margin:0}
+.intro-head p{margin:12px auto 0;max-width:46ch;color:var(--muted);font-size:18px}
+
+/* A postcard: front is a photo with lettering, back is the written side */
+.deck{display:grid;justify-content:center;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),460px));gap:44px 36px;margin-top:44px}
+.pc{perspective:1600px;aspect-ratio:3/2}
+.pc-in{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.3,.7,.3,1);transform-style:preserve-3d}
+.pc.flip .pc-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:6px;overflow:hidden;box-shadow:0 18px 36px rgba(0,0,0,.22)}
+.front{all:unset;display:block;position:absolute;inset:0;cursor:pointer;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:6px;overflow:hidden;box-shadow:0 18px 36px rgba(0,0,0,.22);background:#222}
+.front:focus-visible{outline:3px solid var(--blue);outline-offset:5px}
+.front img{width:100%;height:100%;object-fit:cover}
+.front:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(0,0,0,.55));pointer-events:none}
+.front .greet{position:absolute;left:0;right:0;bottom:14px;z-index:1;text-align:center;color:#fff;padding:0 14px}
+.front small{display:block;font:700 22px/1 var(--hand);opacity:.95}
+.front b{display:block;font:400 clamp(30px,4.4vw,48px)/1.05 var(--title);text-shadow:0 3px 0 rgba(0,0,0,.35)}
+.front .hint{position:absolute;right:12px;top:12px;z-index:1;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.88);color:#26211c;font-size:13px;font-weight:700}
+.back{transform:rotateY(180deg);background:var(--card);padding:6px}
+.air{height:100%;padding:16px 18px;border:7px solid transparent;border-image:repeating-linear-gradient(45deg,var(--red) 0 12px,transparent 12px 20px,var(--blue) 20px 32px,transparent 32px 40px) 7;display:grid;grid-template-columns:minmax(0,1.3fr) 1px minmax(0,1fr);gap:16px}
+.air .rule{background:var(--line)}
+.msg{display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.msg p{margin:0;font:600 clamp(18px,2vw,22px)/1.25 var(--hand);overflow:hidden;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical}
+.msg a,.msg .turn{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:var(--red);color:#fff;text-decoration:none;font-weight:700;font-size:15px;border:0;cursor:pointer;margin-top:auto}
+.msg .turn{background:transparent;color:var(--ink);border:1px solid var(--line);margin-top:0}
+.addr{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:10px}
+.addr span{border-bottom:1px solid var(--line);font:700 20px/1.4 var(--hand);min-height:28px}
+.stampbox{position:absolute;right:0;top:0;width:70px;padding:5px;background:var(--card);-webkit-mask:radial-gradient(circle 4px at 4px 4px,#0000 98%,#000) -4px -4px/10px 10px;mask:radial-gradient(circle 4px at 4px 4px,#0000 98%,#000) -4px -4px/10px 10px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
+.stampbox img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.postmark{position:absolute;right:46px;top:34px;width:74px;height:74px;border:2px solid var(--blue);border-radius:50%;display:grid;place-items:center;color:var(--blue);font:700 15px/1.1 var(--body);text-align:center;transform:rotate(-14deg);opacity:.8}
+.blank{display:grid;place-items:center;border:2px dashed var(--line);border-radius:6px;color:var(--muted);text-align:center;padding:20px;font:700 28px/1.15 var(--hand);aspect-ratio:3/2}
+
+/* Trip page: the trip and each stop as the written side of a postcard, with its photos stuck on */
+.back-link{display:inline-flex;align-items:center;min-height:44px;margin-top:22px;font-weight:700;color:var(--blue)}
+.trip-head{text-align:center;padding:24px 0 0}
+.trip-head small{font:700 26px/1 var(--hand);color:var(--muted)}
+.trip-head h1{font:400 clamp(44px,7vw,84px)/1.05 var(--title);margin:4px 0 0}
+.letter{max-width:1000px;margin:40px auto 0;background:var(--card);padding:6px;border-radius:6px;box-shadow:0 18px 36px rgba(0,0,0,.16)}
+.letter .air{height:auto;padding:clamp(18px,3vw,34px);grid-template-columns:minmax(0,1.5fr) 1px minmax(0,1fr);gap:clamp(16px,3vw,34px)}
+.letter .text h2{font:400 clamp(34px,4vw,48px)/1 var(--title);margin:0 0 14px;color:var(--blue)}
+.letter .text p{margin:0 0 1em;font-size:17px;line-height:1.8}
+.letter .text p:last-child{margin:0}
+.snapcol{position:relative;display:flex;flex-direction:column;align-items:center;gap:26px;padding-top:10px}
+.snap{background:#fff;padding:8px 8px 26px;box-shadow:0 8px 16px rgba(0,0,0,.2);max-width:240px;width:100%}
+.snap:nth-child(odd){transform:rotate(3deg)}.snap:nth-child(even){transform:rotate(-2.5deg)}
+.snap img{width:100%}
+.snapcol .postmark{position:static;transform:rotate(-12deg);width:88px;height:88px;font-size:14px}
+.kept{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:26px;max-width:1000px;margin:64px auto 0}
+.kept h2{grid-column:1/-1;font:400 clamp(36px,5vw,54px)/1 var(--title);margin:0}
+.slip{position:relative;background:var(--card);padding:22px 22px 20px;border-radius:6px;box-shadow:0 10px 22px rgba(0,0,0,.14);border-top:6px solid var(--blue)}
+.slip:nth-child(odd){border-top-color:var(--red)}
+.slip small{font:700 22px/1 var(--hand);color:var(--muted)}
+.slip p{margin:8px 0 0}
+.slip img{max-width:260px;width:100%;border-radius:4px;margin-top:8px}
+@media(max-width:760px){
+ .air{grid-template-columns:minmax(0,1fr);grid-template-rows:auto}.air .rule,.addr{display:none}
+ .letter .air{grid-template-columns:minmax(0,1fr)}.letter .air .rule{display:none}.snapcol{flex-direction:row;flex-wrap:wrap;justify-content:center}.snap{max-width:160px}
+}
+@media(prefers-reduced-motion:reduce){.pc-in{transition:none}}

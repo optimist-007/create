@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trip · Creative side</title>
+<meta name="claude:search" content="One trip told as postcards: Greetings from lettering, then the trip and each stop written on the back of an airmail postcard with snapshots stuck beside the words, ending with souvenirs, a favourite place and tips.">
+<meta name="description" content="A trip from my travel diaries, told in postcards.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Caveat:wght@600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/postcard.css">
+<script src="assets/lively.js" defer></script>
+<style>
+/* Same colours and fonts as the Reviews page; the letter and notes stay cream like paper */
+:root{color-scheme:dark;--bg:#140d12;--bar:rgba(20,13,18,.92);--ink:#f6ece4;--muted:#bda9a6;--line:rgba(246,236,228,.14);--soft:rgba(246,236,228,.08);--accent:#f2b84b;--on-accent:#1b1016;--red:#e2455a;--blue:#4f7fd1;--title:"Abril Fatface",Georgia,serif;--body:"DM Sans",system-ui,sans-serif;--hand:"Caveat",cursive;--brand-font:400 22px/1 var(--title)}
+body{background:var(--bg);color:var(--ink);font-family:var(--body)}
+.letter,.slip{--card:#f6ece4;--ink:#2a1a22;--muted:#6a5560;--line:rgba(42,26,34,.22);--blue:#2a5aa8;--red:#c8324a;color:#2a1a22}
+.trip-head small{color:var(--accent)}
+.back-link{color:var(--accent)}
+</style>
+</head>
+<body>
+<header class="rooms"><div class="wrap">
+ <a class="brand" href="index.html">Creative side</a>
+ <nav aria-label="Rooms"><a href="index.html">Reviews</a><a href="travel.html" aria-current="page">Travel</a><a href="gallery.html">Gallery</a><a href="podcast.html">Podcast</a><a href="kitchen.html">Kitchen</a></nav>
+</div></header>
+
+<main class="wrap" id="root"><p class="empty" style="margin-top:40px">Sorting the postcards…</p></main>
+
+<footer class="foot"><div class="wrap">
+ <span>Wish you were here.</span>
+ <nav aria-label="Rooms"><a href="index.html">Reviews</a><a href="travel.html">Travel</a><a href="gallery.html">Gallery</a><a href="podcast.html">Podcast</a><a href="kitchen.html">Kitchen</a></nav>
+</div></footer>
+
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const places=t=>(t.stops||[]).map(s=>s.place);
+const root=document.getElementById('root');
+const ps=a=>(a||[]).map(t=>'<p>'+esc(t)+'</p>').join('');
+const back='<a class="back-link" href="travel.html">← All postcards</a>';
+let trips=[];
+function draw(){
+  const id=location.hash.slice(1);
+  const t=trips.find(x=>x.slug===id)||trips[0];
+  if(!t){root.innerHTML=back+'<p class="empty">This trip is still being written.</p>';return}
+  document.title=t.title+' · Creative side';
+  const p=places(t);
+  const letter=(title,text,photos,mark)=>'<section class="letter"><div class="air"><div class="text">'+(title?'<h2>'+esc(title)+'</h2>':'')+ps(text)+'</div><span class="rule"></span><div class="snapcol">'+(mark?'<span class="postmark">'+esc(mark)+'</span>':'')+(photos||[]).slice(0,2).map(ph=>'<figure class="snap"><img src="'+esc(ph)+'" alt="'+esc(title||t.title)+'" loading="lazy"></figure>').join('')+'</div></div></section>';
+  const stops=(t.stops||[]).map(s=>letter(s.place,s.text,s.photos,'')).join('');
+  const f=t.favourite,sv=t.souvenir,tips=t.tips||[];
+  const kept=(sv||f||tips.length)?'<section class="kept"><h2>Kept from the trip</h2>'+
+    (sv?'<div class="slip"><small>Souvenir</small><img src="'+esc(sv.image)+'" alt="'+esc(sv.caption||'A souvenir')+'" loading="lazy">'+(sv.caption?'<p>'+esc(sv.caption)+'</p>':'')+'</div>':'')+
+    (f?'<div class="slip"><small>Worth returning to</small><p><b>'+esc(f.title)+', '+esc(f.location)+'</b></p><p>'+esc(f.note)+'</p></div>':'')+
+    tips.map(n=>'<div class="slip"><small>A little tip</small><p>'+esc(n)+'</p></div>').join('')+'</section>':'';
+  root.innerHTML=back+'<header class="trip-head"><small>Greetings from</small><h1>'+esc(p.join(' · ')||t.title)+'</h1></header>'+
+    letter(t.title,t.intro,[t.cover],t.year)+stops+kept+back;
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',draw);
+fetch('content/travel.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{trips=d.trips||[];draw()}).catch(()=>{root.innerHTML=back+'<p class="empty">This trip could not open just now.</p>'});
+}
+</script>
+</body>
+</html>

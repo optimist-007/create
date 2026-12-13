@@ -1,1 +1,35 @@
-.
+# Creative side
+
+Three rooms: Reviews (index.html), Travel (travel.html, with each trip on trip.html) and Gallery (gallery.html).
+The words live in content/*.json and the pictures in assets/.
+
+## Adding a trip
+
+Add one more entry to the "trips" list in content/travel.json:
+
+```json
+{
+  "slug": "short-name-for-the-link",
+  "title": "Title of the trip",
+  "year": "2027",
+  "cover": "assets/your-cover-photo.jpg",
+  "summary": "One or two sentences for the trip's card.",
+  "intro": ["Opening paragraph."],
+  "stops": [
+    { "place": "Place name", "photos": ["assets/photo-1.jpg", "assets/photo-2.jpg"], "text": ["Paragraph one.", "Paragraph two."] }
+  ],
+  "souvenir": { "image": "assets/souvenir.jpg", "caption": "a few words" },
+  "favourite": { "title": "Place", "location": "Where", "note": "Why it is worth returning to." },
+  "tips": ["A small tip."]
+}
+```
+
+"souvenir", "favourite" and "tips" are optional. The new trip shows on the Travel page by itself.
+
+## Adding a review
+Add an entry to content/reviews.json with type ("Movie" or "Book"), title, year, excerpt and review (quote is optional). No picture is needed: the page draws a matching cover for it, so no film posters or book covers are used.
+
+## Podcast corner and Kitchen stories
+Both pages hold sample entries for now, marked "demo".
+- Podcast: edit content/podcasts.json. Each episode has title, category (Daily life, Motivation or Random), topics, description, and either youtube (a YouTube link) or audio (a file in assets/). Set demo to false for real episodes. The moods list sets the topics people can pick.
+- Kitchen: edit content/kitchen.json. Each recipe has title, shelf (everyday, baking, experiments or favourites), time, summary, ingredients, method, and an optional tip. Use art (pasta, cake, pancake or soup) for a drawn picture, or photo with a file in assets/ for your own photo. Set demo to false for real recipes.
