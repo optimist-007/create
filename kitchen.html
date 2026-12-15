@@ -213,6 +213,9 @@ button.category[aria-pressed="true"]{outline:2px solid var(--accent)!important;b
 .hint{font-size:.8rem!important;margin:10px 0 0!important}
 .pick{margin-top:16px!important}
 .recipe-card.picked{outline:2px solid var(--accent);outline-offset:4px}
+.recipe-video{background:#0d080b;display:flex;align-items:center;justify-content:center;min-height:225px}
+.recipe-video video{display:block;width:100%;height:100%;max-height:560px;aspect-ratio:9/16;object-fit:contain;background:#0d080b}
+@media(max-width:540px){.recipe-video video{height:auto;max-height:78vh}}
 </style>
 <script src="assets/kitchen-art.js"></script>
 <script src="assets/lively.js" defer></script>
@@ -251,7 +254,10 @@ const ARTS=window.KITCHEN_ART||{};
 let data={shelves:[],recipes:[]},shelf='';
 function card(r){
   const sh=data.shelves.find(x=>x.id===r.shelf);
-  const art=/^assets\/[\w.-]+\.(jpe?g|png|webp)$/i.test(r.photo||'')
+  const okVid=/^assets\/[\w.-]+\.mp4$/i.test(r.video||''),okPoster=/^assets\/[\w.-]+\.(jpe?g|png|webp)$/i.test(r.poster||'');
+  const art=okVid
+    ?'<div class="recipe-video"><video controls playsinline preload="none"'+(okPoster?' poster="'+esc(r.poster)+'"':'')+' aria-label="'+esc(r.title)+' recipe video"><source src="'+esc(r.video)+'" type="video/mp4"></video></div>'
+    :/^assets\/[\w.-]+\.(jpe?g|png|webp)$/i.test(r.photo||'')
     ?'<img src="'+esc(r.photo)+'" alt="'+esc(r.title)+'" loading="lazy">'
     :'<div class="recipe-art" aria-hidden="true">'+(r.art!=='hero'&&ARTS[r.art]||ARTS.soup||'')+'<span>'+esc(r.label||'').replace(/\n/g,'<br>')+'</span></div>';
   const meta=[r.demo?'Demo recipe':'',r.time,sh?sh.short||sh.title:''].filter(Boolean).map(esc).join(' · ');
@@ -274,7 +280,7 @@ fetch('content/kitchen.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;retur
   data={shelves:Array.isArray(d.shelves)?d.shelves:[],recipes:Array.isArray(d.recipes)?d.recipes:[]};
   $('shelves').innerHTML=data.shelves.map(s=>'<button class="category" type="button" aria-pressed="false" data-id="'+esc(s.id)+'"><span class="num">'+esc(s.num)+'</span><div><h3>'+esc(s.title)+'</h3><p>'+esc(s.text)+'</p></div><span class="arrow" aria-hidden="true">↗</span></button>').join('');
   if(d.intro)$('recipeNote').textContent=d.intro;
-  if(data.recipes.some(r=>r.demo)){$('demoNote').hidden=false;$('demoNote').textContent='These recipes are samples for now. They will be swapped for real ones.';}
+  if(data.recipes.some(r=>r.demo)){$('demoNote').hidden=false;$('demoNote').textContent=data.recipes.every(r=>r.demo)?'These recipes are samples for now. They will be swapped for real ones.':'Recipes marked Demo are samples for now. They will be swapped for real ones.';}
   if(d.note&&d.note.quote){$('note').hidden=false;$('noteText').textContent='“'+d.note.quote+'”';$('noteLabel').textContent=d.note.label||'';}
   draw();
 }).catch(()=>{$('recipes').innerHTML='<p class="empty">The recipes could not load just now.</p>'});

@@ -32,6 +32,54 @@
  ],
  "recipes": [
   {
+   "title": "Sooji Ka Halwa",
+   "shelf": "everyday",
+   "time": "15 min",
+   "video": "assets/sooji-halwa.mp4",
+   "poster": "assets/sooji-halwa.jpg",
+   "summary": "Soft, milky sooji halwa made in minutes, quick enough to finish before Maa gets home.",
+   "ingredients": [
+    "½ cup sooji (semolina)",
+    "2 tbsp ghee",
+    "1½ cups milk (doodh)",
+    "¼ to ⅓ cup sugar, to taste",
+    "A pinch of cardamom powder, plus a few chopped nuts (optional)"
+   ],
+   "method": [
+    "Warm the ghee in a kadhai and add the sooji.",
+    "Bhuno: roast on low heat, stirring all the time, until it smells nutty and turns light golden.",
+    "In another pan, bring the milk to a gentle boil.",
+    "Pour the hot milk into the sooji slowly, stirring as you go so no lumps form.",
+    "Add the sugar and keep stirring (chalaate raho!) until the halwa thickens and leaves the sides of the pan.",
+    "Stir in the cardamom, top with nuts and serve warm."
+   ],
+   "tip": "Keep the flame low while roasting the sooji. Raw sooji makes the halwa taste flat, and burnt sooji turns it bitter."
+  },
+  {
+   "title": "Besan Ke Laddoo",
+   "shelf": "favourites",
+   "time": "40 min",
+   "video": "assets/besan-laddoo.mp4",
+   "poster": "assets/besan-laddoo.jpg",
+   "summary": "Maa's ghee-roasted besan laddoo. Mine never come out as round as hers, but they taste just the same.",
+   "ingredients": [
+    "2 cups besan (gram flour)",
+    "½ to ¾ cup ghee",
+    "1 cup sugar",
+    "4 to 5 green cardamoms",
+    "A few chopped almonds or cashews (optional)"
+   ],
+   "method": [
+    "Warm the ghee in a heavy pan and add the besan.",
+    "Bhuno, bhuno, aur bhuno: roast on low heat, stirring all the time, for 20 to 25 minutes.",
+    "Stop when the colour changes to deep golden and the kitchen smells nutty. Let it cool until it is just warm.",
+    "Grind the sugar and cardamom to a fine powder in the mixer.",
+    "Add the powdered sugar and nuts to the besan and mix well with your hands.",
+    "Take a small handful, press it firmly and roll it into a round laddoo. Repeat with the rest."
+   ],
+   "tip": "If the mixture is too crumbly to hold its shape, add a spoon of warm ghee. Laddoos keep for about two weeks in an airtight jar."
+  },
+  {
    "demo": true,
    "title": "Tomato & Herb Pasta",
    "shelf": "everyday",
