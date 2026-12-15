@@ -1,6 +1,6 @@
 # Creative side
 
-Three rooms: Reviews (index.html), Travel (travel.html, with each trip on trip.html) and Gallery (gallery.html).
+Rooms: Reviews (index.html), Travel (travel.html, with each trip on trip.html), Podcast (podcast.html) and Kitchen (kitchen.html). The Gallery (gallery.html) is hidden for now: its file is kept, but no menu links to it. To bring it back, add <a href="gallery.html">Gallery</a> to the menus again.
 The words live in content/*.json and the pictures in assets/.
 
 ## Adding a trip

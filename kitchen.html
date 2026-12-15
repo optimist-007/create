@@ -213,6 +213,7 @@ button.category[aria-pressed="true"]{outline:2px solid var(--accent)!important;b
 .hint{font-size:.8rem!important;margin:10px 0 0!important}
 .pick{margin-top:16px!important}
 .recipe-card.picked{outline:2px solid var(--accent);outline-offset:4px}
+.category .count{display:inline-block;margin-top:12px;font:700 10px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
 .recipe-video{background:#0d080b;display:flex;align-items:center;justify-content:center;min-height:225px}
 .recipe-video video{display:block;width:100%;height:100%;max-height:560px;aspect-ratio:9/16;object-fit:contain;background:#0d080b}
 @media(max-width:540px){.recipe-video video{height:auto;max-height:78vh}}
@@ -223,22 +224,22 @@ button.category[aria-pressed="true"]{outline:2px solid var(--accent)!important;b
 <body>
 <header class="rooms"><div class="wrap">
  <a class="brand" href="index.html">Creative side</a>
- <nav aria-label="Rooms"><a href="index.html">Reviews</a><a href="travel.html">Travel</a><a href="gallery.html">Gallery</a><a href="podcast.html">Podcast</a><a href="kitchen.html" aria-current="page">Kitchen</a></nav>
+ <nav aria-label="Rooms"><a href="index.html">Reviews</a><a href="travel.html">Travel</a><a href="podcast.html">Podcast</a><a href="kitchen.html" aria-current="page">Kitchen</a></nav>
 </div></header>
 <main class="page">
 <header class="hero">
-<div><div class="eyebrow">A little from my kitchen</div><h1>Kitchen<br>Stories.</h1><p>Recipes I return to, cakes that teach me something, everyday meals, and the happy experiments that happen when I step into the kitchen.</p></div>
+<div><div class="eyebrow">A little from my kitchen</div><h1>Kitchen<br>Stories.</h1><p>Desi sweets from Maa's kitchen, everyday meals, cakes that teach me something, and the happy experiments that happen when I step into the kitchen. Every recipe comes with its video.</p></div>
 <div class="hero-art" role="img" aria-label="Drawing of a cosy kitchen: a pot steaming on the counter, jars on a shelf, a cupcake and vegetables on a board"><div class="hero-art-inner" id="kitchenHero"></div></div>
 <script>document.getElementById("kitchenHero").innerHTML=window.KITCHEN_ART.hero;</script>
 </header>
-<div class="intro-strip"><span>Home cooking · Baking · Little experiments</span><span>Collected with love, one plate at a time</span></div>
+<div class="intro-strip"><span>Desi sweets · Home cooking · Baking · Little experiments</span><span>Collected with love, one plate at a time</span></div>
 <section class="categories" aria-labelledby="categories-title">
 <div class="section-heading"><div><div class="eyebrow">The kitchen shelves</div><h2 id="categories-title">What are we<br>making today?</h2></div><p>Tap a shelf to see what is on it. Each shelf will grow with recipes, notes and the little changes that make a dish my own.</p></div>
 <div class="category-grid" id="shelves"></div>
 <button class="show-all show pick" id="pickRecipe" type="button">Pick a recipe for me</button>
 </section>
 <section class="recipe-archive" id="recipe-cards">
-<div class="section-heading"><div><div class="eyebrow" id="recipeLabel">From the kitchen</div><h2 id="recipeTitle">A few things<br>from the kitchen.</h2></div><p id="recipeNote"></p></div>
+<div class="section-heading"><div><div class="eyebrow" id="recipeLabel">From the kitchen</div><h2 id="recipeTitle">Every recipe,<br>shelf by shelf.</h2></div><p id="recipeNote"></p></div>
 <div class="recipe-grid" id="recipes"><p class="empty">Setting the table…</p></div>
 <button class="show-all" id="showAll" type="button">Show every recipe</button>
 <p class="demo-note" id="demoNote" hidden></p>
@@ -265,10 +266,11 @@ function card(r){
   return '<article class="recipe-card">'+art+'<div class="recipe-copy"><div class="recipe-meta">'+meta.toUpperCase()+'</div><h3>'+esc(r.title)+'</h3><p>'+esc(r.summary)+'</p><details><summary>Open ingredients &amp; method</summary><p class="hint">Tick things off as you go.</p><h4>Ingredients</h4>'+list(r.ingredients,'ul')+'<h4>Method</h4>'+list(r.method,'ol')+(r.tip?'<h4>My note</h4><p>'+esc(r.tip)+'</p>':'')+'</details></div></article>';
 }
 function draw(){
-  const list=data.recipes.filter(r=>!shelf||r.shelf===shelf);
+  const order=id=>{const i=data.shelves.findIndex(x=>x.id===id);return i<0?99:i};
+  const list=data.recipes.filter(r=>!shelf||r.shelf===shelf).sort((a,b)=>order(a.shelf)-order(b.shelf));
   const sh=data.shelves.find(x=>x.id===shelf);
   $('recipeLabel').textContent=sh?sh.num:'From the kitchen';
-  $('recipeTitle').innerHTML=sh?esc(sh.title):'A few things<br>from the kitchen.';
+  $('recipeTitle').innerHTML=sh?esc(sh.title):'Every recipe,<br>shelf by shelf.';
   $('recipes').innerHTML=list.length?list.map(card).join(''):'<p class="empty">Nothing on this shelf yet. The first recipe is on its way.</p>';
   $('showAll').classList.toggle('show',!!shelf);
   document.querySelectorAll('#shelves .category').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===shelf)));
@@ -278,7 +280,7 @@ $('showAll').addEventListener('click',()=>{shelf='';draw()});
 $('pickRecipe').addEventListener('click',()=>{if(!data.recipes.length)return;shelf='';draw();const cards=document.querySelectorAll('#recipes .recipe-card');const c=cards[Math.floor(Math.random()*cards.length)];if(!c)return;cards.forEach(x=>x.classList.remove('picked'));c.classList.add('picked');const d=c.querySelector('details');if(d)d.open=true;c.scrollIntoView({behavior:'smooth',block:'center'});});
 fetch('content/kitchen.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
   data={shelves:Array.isArray(d.shelves)?d.shelves:[],recipes:Array.isArray(d.recipes)?d.recipes:[]};
-  $('shelves').innerHTML=data.shelves.map(s=>'<button class="category" type="button" aria-pressed="false" data-id="'+esc(s.id)+'"><span class="num">'+esc(s.num)+'</span><div><h3>'+esc(s.title)+'</h3><p>'+esc(s.text)+'</p></div><span class="arrow" aria-hidden="true">↗</span></button>').join('');
+  $('shelves').innerHTML=data.shelves.map(s=>'<button class="category" type="button" aria-pressed="false" data-id="'+esc(s.id)+'"><span class="num">'+esc(s.num)+'</span><div><h3>'+esc(s.title)+'</h3><p>'+esc(s.text)+'</p><span class="count">'+(n=>n?n+(n>1?' recipes':' recipe'):'Coming soon')(data.recipes.filter(r=>r.shelf===s.id).length)+'</span></div><span class="arrow" aria-hidden="true">↗</span></button>').join('');
   if(d.intro)$('recipeNote').textContent=d.intro;
   if(data.recipes.some(r=>r.demo)){$('demoNote').hidden=false;$('demoNote').textContent=data.recipes.every(r=>r.demo)?'These recipes are samples for now. They will be swapped for real ones.':'Recipes marked Demo are samples for now. They will be swapped for real ones.';}
   if(d.note&&d.note.quote){$('note').hidden=false;$('noteText').textContent='“'+d.note.quote+'”';$('noteLabel').textContent=d.note.label||'';}
