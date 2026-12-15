@@ -213,9 +213,14 @@ button.category[aria-pressed="true"]{outline:2px solid var(--accent)!important;b
 .hint{font-size:.8rem!important;margin:10px 0 0!important}
 .pick{margin-top:16px!important}
 .recipe-card.picked{outline:2px solid var(--accent);outline-offset:4px}
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin:14px 0 4px}
+.facts div{padding:8px 10px;border:1px solid var(--line);border-radius:10px}
+.facts dt{font:700 9.5px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.facts dd{margin:5px 0 0;font-size:.85rem;line-height:1.3}
+.step-time{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:rgba(242,184,75,.14);color:var(--accent);font:normal 700 11px/1.6 var(--body);white-space:nowrap}
 .category .count{display:inline-block;margin-top:12px;font:700 10px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
-.recipe-video{background:#0d080b;display:flex;align-items:center;justify-content:center;min-height:225px}
-.recipe-video video{display:block;width:100%;height:100%;max-height:560px;aspect-ratio:9/16;object-fit:contain;background:#0d080b}
+.recipe-video{background:#0d080b;display:flex;align-items:flex-start;justify-content:center;min-height:225px}
+.recipe-video video{position:sticky;top:76px;display:block;width:100%;height:100%;max-height:560px;aspect-ratio:9/16;object-fit:contain;background:#0d080b}
 @media(max-width:540px){.recipe-video video{height:auto;max-height:78vh}}
 </style>
 <script src="assets/kitchen-art.js"></script>
@@ -262,8 +267,11 @@ function card(r){
     ?'<img src="'+esc(r.photo)+'" alt="'+esc(r.title)+'" loading="lazy">'
     :'<div class="recipe-art" aria-hidden="true">'+(r.art!=='hero'&&ARTS[r.art]||ARTS.soup||'')+'<span>'+esc(r.label||'').replace(/\n/g,'<br>')+'</span></div>';
   const meta=[r.demo?'Demo recipe':'',r.time,sh?sh.short||sh.title:''].filter(Boolean).map(esc).join(' · ');
-  const list=(a,tag)=>Array.isArray(a)&&a.length?'<'+tag+' class="ticks">'+a.map(x=>'<li><label class="tick"><input type="checkbox"><span>'+esc(x)+'</span></label></li>').join('')+'</'+tag+'>':'<p>To be added.</p>';
-  return '<article class="recipe-card">'+art+'<div class="recipe-copy"><div class="recipe-meta">'+meta.toUpperCase()+'</div><h3>'+esc(r.title)+'</h3><p>'+esc(r.summary)+'</p><details><summary>Open ingredients &amp; method</summary><p class="hint">Tick things off as you go.</p><h4>Ingredients</h4>'+list(r.ingredients,'ul')+'<h4>Method</h4>'+list(r.method,'ol')+(r.tip?'<h4>My note</h4><p>'+esc(r.tip)+'</p>':'')+'</details></div></article>';
+  const item=x=>typeof x==='string'?esc(x):esc(x&&x.step)+(x&&x.time?' <em class="step-time">⏱ '+esc(x.time)+'</em>':'');
+  const list=(a,tag)=>Array.isArray(a)&&a.length?'<'+tag+' class="ticks">'+a.map(x=>'<li><label class="tick"><input type="checkbox"><span>'+item(x)+'</span></label></li>').join('')+'</'+tag+'>':'<p>To be added.</p>';
+  const facts=[['Prep',r.prep],['Cook',r.cook],['Rest',r.rest],['Total',r.prep||r.cook?r.time:''],['Makes',r.serves],['Level',r.level]].filter(f=>f[1]);
+  const factHTML=facts.length?'<dl class="facts">'+facts.map(f=>'<div><dt>'+f[0]+'</dt><dd>'+esc(f[1])+'</dd></div>').join('')+'</dl>':'';
+  return '<article class="recipe-card">'+art+'<div class="recipe-copy"><div class="recipe-meta">'+meta.toUpperCase()+'</div><h3>'+esc(r.title)+'</h3><p>'+esc(r.summary)+'</p>'+factHTML+'<details><summary>Open ingredients &amp; method</summary><p class="hint">Get everything out first, then tick things off as you go.</p>'+(Array.isArray(r.tools)&&r.tools.length?'<h4>You will need</h4><ul>'+r.tools.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>':'')+'<h4>Ingredients</h4>'+list(r.ingredients,'ul')+'<h4>Let\'s make it</h4>'+list(r.method,'ol')+(r.tip?'<h4>My note</h4><p>'+esc(r.tip)+'</p>':'')+(r.storage?'<h4>Storing it</h4><p>'+esc(r.storage)+'</p>':'')+'</details></div></article>';
 }
 function draw(){
   const order=id=>{const i=data.shelves.findIndex(x=>x.id===id);return i<0?99:i};

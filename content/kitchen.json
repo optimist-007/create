@@ -37,47 +37,102 @@
    "time": "15 min",
    "video": "assets/sooji-halwa.mp4",
    "poster": "assets/sooji-halwa.jpg",
-   "summary": "Soft, milky sooji halwa made in minutes, quick enough to finish before Maa gets home.",
+   "summary": "Soft, milky sooji halwa in 15 minutes flat. Quick enough to finish before Maa gets home. 😅",
    "ingredients": [
     "½ cup sooji (semolina)",
     "2 tbsp ghee",
-    "1½ cups milk (doodh)",
-    "¼ to ⅓ cup sugar, to taste",
-    "A pinch of cardamom powder, plus a few chopped nuts (optional)"
+    "1½ cups milk",
+    "⅓ cup sugar (less if you like it mild)",
+    "A pinch of elaichi powder",
+    "A few chopped kaju or badam, if you have them"
    ],
    "method": [
-    "Warm the ghee in a kadhai and add the sooji.",
-    "Bhuno: roast on low heat, stirring all the time, until it smells nutty and turns light golden.",
-    "In another pan, bring the milk to a gentle boil.",
-    "Pour the hot milk into the sooji slowly, stirring as you go so no lumps form.",
-    "Add the sugar and keep stirring (chalaate raho!) until the halwa thickens and leaves the sides of the pan.",
-    "Stir in the cardamom, top with nuts and serve warm."
+    {
+     "step": "Put the milk on to warm in one pan. In the kadhai, heat the ghee and tip in the sooji.",
+     "time": "1 min"
+    },
+    {
+     "step": "Bhuno on low flame and keep stirring. Stop when it smells nutty and turns light golden.",
+     "time": "5 to 6 min"
+    },
+    {
+     "step": "Flame on low. Pour the hot milk in slowly and keep stirring so no lumps form. It will splutter, so stand back a bit!",
+     "time": "1 min"
+    },
+    {
+     "step": "Add the sugar and chalaate raho till it thickens and leaves the sides of the pan.",
+     "time": "4 to 5 min"
+    },
+    {
+     "step": "Add the elaichi, throw the nuts on top and serve it hot. Done! ✨",
+     "time": "1 min"
+    }
    ],
-   "tip": "Keep the flame low while roasting the sooji. Raw sooji makes the halwa taste flat, and burnt sooji turns it bitter."
+   "tip": "Low flame is the whole secret. Raw sooji tastes flat and burnt sooji tastes bitter. Want it richer? Add 1 more spoon of ghee at the end.",
+   "prep": "2 min",
+   "cook": "13 min",
+   "serves": "2 to 3 bowls",
+   "level": "Super easy",
+   "tools": [
+    "Kadhai or a thick pan",
+    "A second pan for the milk",
+    "Spatula (and some arm power 💪)"
+   ],
+   "storage": "Best eaten hot. It keeps 1 to 2 days in the fridge; add a splash of milk and warm it up again."
   },
   {
    "title": "Besan Ke Laddoo",
    "shelf": "sweets",
-   "time": "40 min",
+   "time": "50 min",
    "video": "assets/besan-laddoo.mp4",
    "poster": "assets/besan-laddoo.jpg",
-   "summary": "Maa's ghee-roasted besan laddoo. Mine never come out as round as hers, but they taste just the same.",
+   "summary": "Maa's ghee-roasted besan laddoo. Mine never come out as round as hers, but they taste just the same. 😌",
    "ingredients": [
     "2 cups besan (gram flour)",
     "½ to ¾ cup ghee",
     "1 cup sugar",
-    "4 to 5 green cardamoms",
-    "A few chopped almonds or cashews (optional)"
+    "4 to 5 green elaichi",
+    "A handful of chopped badam or kaju (optional)"
    ],
    "method": [
-    "Warm the ghee in a heavy pan and add the besan.",
-    "Bhuno, bhuno, aur bhuno: roast on low heat, stirring all the time, for 20 to 25 minutes.",
-    "Stop when the colour changes to deep golden and the kitchen smells nutty. Let it cool until it is just warm.",
-    "Grind the sugar and cardamom to a fine powder in the mixer.",
-    "Add the powdered sugar and nuts to the besan and mix well with your hands.",
-    "Take a small handful, press it firmly and roll it into a round laddoo. Repeat with the rest."
+    {
+     "step": "Melt the ghee in the kadhai and add the besan. It looks lumpy at first, and that's fine.",
+     "time": "1 min"
+    },
+    {
+     "step": "Pehle bhuno, bhuno... aur bhuno. Keep the flame low and keep stirring. Put on some music, this is the long bit. 🎶",
+     "time": "20 to 25 min"
+    },
+    {
+     "step": "It's ready when the colour turns deep golden, it goes smooth and runny, and the whole kitchen smells nutty. Switch off and let it cool till just warm.",
+     "time": "10 min"
+    },
+    {
+     "step": "While it cools, grind the sugar and elaichi to a fine powder in the mixer. Brrrrr!",
+     "time": "1 min"
+    },
+    {
+     "step": "Add the sugar powder and nuts to the besan and mix it well with your hands.",
+     "time": "2 min"
+    },
+    {
+     "step": "Take a small handful, press it tight and roll it into a laddoo. Repeat. Wonky shapes are allowed. 😂",
+     "time": "10 min"
+    }
    ],
-   "tip": "If the mixture is too crumbly to hold its shape, add a spoon of warm ghee. Laddoos keep for about two weeks in an airtight jar."
+   "tip": "Too crumbly to hold? Add a spoon of warm ghee. Never add the sugar while the besan is still hot, or it melts and the laddoos go flat.",
+   "prep": "5 min",
+   "cook": "25 min",
+   "rest": "20 min (cool & roll)",
+   "serves": "12 to 14 laddoos",
+   "level": "Easy, needs patience",
+   "tools": [
+    "Heavy kadhai",
+    "Spatula",
+    "Mixer for the sugar",
+    "A big plate or thaal to mix in"
+   ],
+   "storage": "Keep them in an airtight jar at room temperature for up to 2 weeks."
   }
  ],
  "note": {
