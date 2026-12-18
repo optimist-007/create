@@ -25,9 +25,9 @@
   {
    "id": "baking",
    "num": "04 / From the oven",
-   "short": "Baking notes",
-   "title": "Baking Notes",
-   "text": "Cakes, breads, cookies and sweet experiments."
+   "short": "Cakes & bakes",
+   "title": "Cakes & Bakes",
+   "text": "Cakes, cheesecakes, cookies and sweet experiments."
   },
   {
    "id": "experiments",
@@ -299,6 +299,58 @@
    "storage": "Keep in an airtight jar for up to 2 weeks.",
    "video": "assets/masala-peanuts.mp4",
    "poster": "assets/masala-peanuts-poster.jpg"
+  },
+  {
+   "title": "Strawberry Biscoff Cheesecake",
+   "shelf": "baking",
+   "time": "40 min + 6 hrs to set",
+   "prep": "25 min",
+   "cook": "10 min",
+   "rest": "6 hrs in the fridge",
+   "serves": "6 to 8 slices",
+   "level": "Easy, no oven",
+   "video": "assets/strawberry-biscoff-cheesecake.mp4",
+   "poster": "assets/strawberry-biscoff-cheesecake.jpg",
+   "summary": "A no-bake, heart-shaped cheesecake: a crunchy Biscoff base, a creamy filling and a jammy homemade strawberry swirl. Creamy, crunchy, jammy! 🍓",
+   "tools": [
+    "Small pan for the compote",
+    "Mixer or a zip bag and rolling pin",
+    "Mixing bowl and whisk",
+    "A cake tin (mine is heart-shaped 💗), ideally with a loose base"
+   ],
+   "ingredients": [
+    "For the strawberry compote: 1 cup strawberries, 3 tbsp sugar, 1 tsp lemon juice",
+    "For the base: 1 pack Biscoff biscuits (about 12 to 15), 4 tbsp butter, melted",
+    "For the filling: 200 g cream cheese (soft, at room temperature), 1 cup cold whipping cream, ⅓ cup powdered sugar, ½ tsp vanilla"
+   ],
+   "method": [
+    {
+     "step": "Compote: put the strawberries and sugar in a small pan and squeeze in a little lemon. Cook on low flame, bubble bubble, till soft and jammy. Let it cool.",
+     "time": "10 min"
+    },
+    {
+     "step": "Base: grind the Biscoff biscuits to crumbs in the mixer (brrrr!). Mix in the melted butter.",
+     "time": "3 min"
+    },
+    {
+     "step": "Press the crumbs firmly into the tin to make an even base. Put it in the fridge to set.",
+     "time": "15 min"
+    },
+    {
+     "step": "Filling: whip the cold cream till soft peaks form. In another bowl, whisk the cream cheese with the powdered sugar and vanilla till smooth, then fold in the whipped cream.",
+     "time": "7 min"
+    },
+    {
+     "step": "Spread the filling over the base. Drop spoons of the strawberry compote on top and swirl it gently with a knife or whisk. Swirl swirl! 🌀",
+     "time": "3 min"
+    },
+    {
+     "step": "Cover and chill in the fridge till firm, best overnight. Slice and enjoy!",
+     "time": "6 hrs"
+    }
+   ],
+   "tip": "Keep the cream cheese soft and the cream cold. Lumpy cream cheese or warm cream makes a runny filling.",
+   "storage": "Keep covered in the fridge for up to 3 days."
   }
  ],
  "note": {
