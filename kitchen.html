@@ -31,7 +31,8 @@ h1{font-size:clamp(4rem,10vw,8.6rem);line-height:.82;margin:16px 0 22px;max-widt
 .art-note{position:absolute;right:14px;bottom:12px;font:italic 14px var(--serif);color:#67442f;transform:rotate(-5deg)}
 .intro-strip{display:flex;justify-content:space-between;gap:20px;align-items:center;padding:17px 0;border-bottom:1px solid var(--line);color:var(--muted);font: .7rem var(--mono);letter-spacing:.1em;text-transform:uppercase}
 .categories{padding:50px 0 12px}.section-heading{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:22px}.section-heading h2{font-size:clamp(2.5rem,5vw,4.2rem);line-height:.9;margin:8px 0 0}.section-heading p{max-width:360px;color:var(--muted);margin:0}
-.category-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.category-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px}
+@media(max-width:1100px){.category-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .category{min-height:220px;padding:20px;background:var(--cream);border:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s}
 .category:hover{transform:translateY(-5px);box-shadow:0 14px 25px #49372a16}
 .category:nth-child(2){background:#e8e6d5}.category:nth-child(3){background:#f0d9c8}.category:nth-child(4){background:#e5e8dc}
@@ -237,7 +238,7 @@ button.category[aria-pressed="true"]{outline:2px solid var(--accent)!important;b
 <div class="hero-art" role="img" aria-label="Drawing of a cosy kitchen: a pot steaming on the counter, jars on a shelf, a cupcake and vegetables on a board"><div class="hero-art-inner" id="kitchenHero"></div></div>
 <script>document.getElementById("kitchenHero").innerHTML=window.KITCHEN_ART.hero;</script>
 </header>
-<div class="intro-strip"><span>Desi sweets · Home cooking · Baking · Little experiments</span><span>Collected with love, one plate at a time</span></div>
+<div class="intro-strip"><span>Desi sweets · Chai-time snacks · Home cooking · Baking</span><span>Collected with love, one plate at a time</span></div>
 <section class="categories" aria-labelledby="categories-title">
 <div class="section-heading"><div><div class="eyebrow">The kitchen shelves</div><h2 id="categories-title">What are we<br>making today?</h2></div><p>Tap a shelf to see what is on it. Each shelf will grow with recipes, notes and the little changes that make a dish my own.</p></div>
 <div class="category-grid" id="shelves"></div>

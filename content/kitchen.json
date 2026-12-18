@@ -1,32 +1,39 @@
 {
- "intro": "Recipes from my kitchen, each with its video. Open a card to see what goes in and how it comes together.",
+ "intro": "Recipes from my kitchen, written simply so anyone can follow them, young or old. Open a card to see what goes in and how it comes together.",
  "shelves": [
   {
    "id": "sweets",
    "num": "01 / Mithai",
    "short": "Desi sweets",
    "title": "Desi Sweets",
-   "text": "Halwa, laddoo and the mithai we make at home for every small celebration."
+   "text": "Halwa, laddoo, Konkani chowdi and the mithai we make at home for every small celebration."
+  },
+  {
+   "id": "snacks",
+   "num": "02 / Chai time",
+   "short": "Snacks",
+   "title": "Chai-time Snacks",
+   "text": "Crunchy things to keep in a jar and munch with a cup of chai."
   },
   {
    "id": "everyday",
-   "num": "02 / The everyday",
+   "num": "03 / The everyday",
    "short": "Everyday cooking",
    "title": "Everyday Cooking",
    "text": "Comfort food, meals and dishes made at home."
   },
   {
    "id": "baking",
-   "num": "03 / From the oven",
+   "num": "04 / From the oven",
    "short": "Baking notes",
    "title": "Baking Notes",
    "text": "Cakes, breads, cookies and sweet experiments."
   },
   {
    "id": "experiments",
-   "num": "04 / The test kitchen",
+   "num": "05 / The test kitchen",
    "short": "Kitchen experiment",
-   "title": "Kitchen Experiments",
+   "title": "Test Kitchen",
    "text": "Trying, adjusting, tasting and learning."
   }
  ],
@@ -133,6 +140,158 @@
     "A big plate or thaal to mix in"
    ],
    "storage": "Airtight jar, room temperature, up to 2 weeks. Save karo 📌 sardi mein kaam aayega 🤍"
+  },
+  {
+   "title": "Chowdi (Konkani Coconut Puri)",
+   "shelf": "sweets",
+   "time": "1 hr",
+   "prep": "30 min",
+   "cook": "30 min",
+   "serves": "about 20",
+   "level": "Medium",
+   "photo": "assets/chowdi.jpg",
+   "summary": "An old Konkani sweet: paper-thin fried puris folded over a sweet filling of coconut, til and sugar. Soft when hot, crisp when cool. 🤍",
+   "tools": [
+    "Big plate (paraat) to knead in",
+    "Kadhai for frying",
+    "Rolling board and belan",
+    "Mixer",
+    "A fork"
+   ],
+   "ingredients": [
+    "For the puri: 2 cups maida (plain flour), 2 tbsp hot ghee, a pinch of salt, and water or milk to knead",
+    "For the filling: 1 cup grated coconut, 2 tbsp til (white sesame seeds), ½ cup sugar, 1 tsp elaichi (cardamom)",
+    "Oil for frying"
+   ],
+   "method": [
+    {
+     "step": "Mix the maida and salt. Pour in the hot ghee and rub it in with your fingers. Add water little by little and knead a soft dough. Cover it and let it rest.",
+     "time": "20 min"
+    },
+    {
+     "step": "While the dough rests, roast the grated coconut in a dry pan on low flame till it smells nice. Roast the til the same way till light golden.",
+     "time": "6 to 8 min"
+    },
+    {
+     "step": "Grind the sugar and elaichi to a fine powder in the mixer. Mix it with the coconut and til once they cool. Your filling is ready.",
+     "time": "2 min"
+    },
+    {
+     "step": "Make small balls of dough and roll each one into a very thin round puri. Prick it all over with a fork so it does not puff up.",
+     "time": "10 min"
+    },
+    {
+     "step": "Heat the oil. Fry one puri at a time for about 15 seconds on each side, just till it turns pale gold.",
+     "time": "15 sec each side"
+    },
+    {
+     "step": "Right away, while it is still soft, put a spoon of filling on one half, fold it over, add a little more filling and fold it again into a triangle.",
+     "time": "30 sec"
+    },
+    {
+     "step": "Let them cool on a plate. They turn crisp as they cool. Done! ✨",
+     "time": "10 min"
+    }
+   ],
+   "tip": "Fold the chowdi the moment it comes out of the oil. Once it cools it turns crisp and will crack instead of folding.",
+   "storage": "Keep in an airtight box for up to a week."
+  },
+  {
+   "title": "Namak Pare",
+   "shelf": "snacks",
+   "time": "45 min",
+   "prep": "20 min",
+   "cook": "25 min",
+   "serves": "1 big jar",
+   "level": "Easy",
+   "photo": "assets/namak-pare.jpg",
+   "summary": "Crunchy, salty diamond-shaped bites. Every Indian home keeps a jar of these for chai time.",
+   "tools": [
+    "Big plate (paraat) to knead in",
+    "Rolling board and belan",
+    "Knife",
+    "Kadhai for frying"
+   ],
+   "ingredients": [
+    "2 cups maida (plain flour)",
+    "¼ cup ghee, melted",
+    "½ tsp salt",
+    "½ tsp ajwain (carom seeds, optional)",
+    "Water to knead, about ½ cup",
+    "Oil for frying"
+   ],
+   "method": [
+    {
+     "step": "Mix the maida, salt and ajwain in a plate. Pour in the melted ghee.",
+     "time": "1 min"
+    },
+    {
+     "step": "Rub the ghee into the flour with your fingers. Press a little in your fist: if it holds its shape, there's enough ghee.",
+     "time": "3 min"
+    },
+    {
+     "step": "Add water little by little and knead a firm, tight dough. Cover it and let it rest.",
+     "time": "15 min"
+    },
+    {
+     "step": "Roll the dough into a big, slightly thick roti. Cut it into small diamond shapes with a knife.",
+     "time": "5 min"
+    },
+    {
+     "step": "Heat the oil, then turn the flame to medium-low. Fry the pieces slowly, stirring now and then, till golden and crisp.",
+     "time": "8 to 10 min a batch"
+    },
+    {
+     "step": "Take them out on a plate and let them cool fully. Crunch time! 🤌",
+     "time": "10 min"
+    }
+   ],
+   "tip": "Fry on medium-low flame. On high flame they brown outside but stay soft inside.",
+   "storage": "Store in an airtight jar for 2 to 3 weeks."
+  },
+  {
+   "title": "Masala Peanuts (Protein Snack)",
+   "shelf": "snacks",
+   "time": "20 min",
+   "prep": "5 min",
+   "cook": "15 min",
+   "serves": "2 cups",
+   "level": "Super easy",
+   "photo": "assets/masala-peanuts.jpg",
+   "summary": "A healthy, crunchy protein snack made in the oven with no deep frying. Just peanuts, a little oil and masala.",
+   "tools": [
+    "A bowl to mix in",
+    "Oven, air fryer or convection microwave",
+    "Baking tray or glass bowl"
+   ],
+   "ingredients": [
+    "2 cups raw peanuts (moongfali)",
+    "1 tsp oil",
+    "1 tsp red chilli powder",
+    "¼ tsp haldi (turmeric)",
+    "Salt to taste",
+    "A pinch of chaat masala or a squeeze of lemon (optional)"
+   ],
+   "method": [
+    {
+     "step": "Put the raw peanuts in a bowl and add the oil, chilli powder, haldi and salt.",
+     "time": "1 min"
+    },
+    {
+     "step": "Mix well with your hand or a spoon so every peanut gets coated.",
+     "time": "2 min"
+    },
+    {
+     "step": "Spread them out in the tray. Roast at 180°C, and shake them once halfway through.",
+     "time": "12 to 15 min"
+    },
+    {
+     "step": "Let them cool. They get crunchy as they cool. Sprinkle chaat masala if you like and enjoy! 🥜",
+     "time": "5 min"
+    }
+   ],
+   "tip": "Taste one after cooling, not straight from the oven: hot peanuts always feel soft. In an air fryer, 8 to 10 minutes at 170°C is enough.",
+   "storage": "Keep in an airtight jar for up to 2 weeks."
   }
  ],
  "note": {
