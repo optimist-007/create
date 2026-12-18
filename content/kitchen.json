@@ -205,7 +205,7 @@
    "cook": "25 min",
    "serves": "1 big jar",
    "level": "Easy",
-   "summary": "Crunchy diamond-shaped shankarpale, the Diwali and chai-time favourite. Every home keeps a jar of these.",
+   "summary": "Sweet, crunchy diamond-shaped shankarpale, the Diwali and chai-time favourite. Every home keeps a jar of these.",
    "tools": [
     "Big plate (paraat) to knead in",
     "Rolling board and belan",
@@ -213,24 +213,24 @@
     "Kadhai for frying"
    ],
    "ingredients": [
-    "2 cups maida (plain flour)",
-    "¼ cup ghee, melted",
-    "½ tsp salt",
-    "½ tsp ajwain (carom seeds, optional)",
-    "Water to knead, about ½ cup",
-    "Oil for frying"
+    "2½ cups maida (plain flour)",
+    "½ cup sugar",
+    "½ cup ghee",
+    "½ cup water",
+    "A pinch of salt",
+    "Oil or ghee for frying"
    ],
    "method": [
     {
-     "step": "Mix the maida, salt and ajwain in a plate. Pour in the melted ghee.",
-     "time": "1 min"
+     "step": "Put the sugar, ghee and water in a pan on low flame. Stir till the sugar melts fully, then switch off and let it cool till just warm.",
+     "time": "5 min"
     },
     {
-     "step": "Rub the ghee into the flour with your fingers. Press a little in your fist: if it holds its shape, there's enough ghee.",
+     "step": "Add a pinch of salt, then add the maida little by little and mix with your hand.",
      "time": "3 min"
     },
     {
-     "step": "Add water little by little and knead a firm, tight dough. Cover it and let it rest.",
+     "step": "Knead it into a firm, smooth dough. Add a spoon more maida if it feels sticky. Cover it and let it rest.",
      "time": "15 min"
     },
     {
@@ -242,11 +242,11 @@
      "time": "8 to 10 min a batch"
     },
     {
-     "step": "Take them out on a plate and let them cool fully. Crunch time! 🤌",
+     "step": "Take them out on a plate and let them cool fully. They get crunchier as they cool. 🤌",
      "time": "10 min"
     }
    ],
-   "tip": "Fry on medium-low flame. On high flame they brown outside but stay soft inside.",
+   "tip": "Fry on medium-low flame. Sugar browns fast, so on high flame they darken outside but stay soft inside.",
    "storage": "Store in an airtight jar for 2 to 3 weeks.",
    "video": "assets/namak-pare.mp4",
    "poster": "assets/namak-pare-poster.jpg"
