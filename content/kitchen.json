@@ -93,7 +93,7 @@
    "time": "55 min",
    "video": "assets/besan-laddoo.mp4",
    "poster": "assets/besan-laddoo.jpg",
-   "summary": "Maa ke besan laddoo ka asli secret? 🤫 Secret hai... SABR 🤍 Besan slow-roasted in ghee for a full 30 minutes. Ghar ke laddoo > koi bhi mithai 🤌",
+   "summary": "Sardi ka best gift 🎁 Ghar ke besan laddoo, slow-roasted in ghee for a full 30 minutes. Make a batch, keep some, gift some. Ghar ke laddoo > koi bhi mithai 🤌",
    "ingredients": [
     "2 cups besan (gram flour)",
     "½ to ¾ cup ghee",
@@ -139,7 +139,7 @@
     "Mixer for the sugar",
     "A big plate or thaal to mix in"
    ],
-   "storage": "Airtight jar, room temperature, up to 2 weeks. Save karo 📌 sardi mein kaam aayega 🤍"
+   "storage": "Airtight jar, room temperature, up to 2 weeks. Pack a few in a box and gift them this sardi 🎁"
   },
   {
    "title": "Chowdi (Konkani Coconut Puri)",
@@ -205,7 +205,6 @@
    "cook": "25 min",
    "serves": "1 big jar",
    "level": "Easy",
-   "photo": "assets/namak-pare.jpg",
    "summary": "Crunchy, salty diamond-shaped bites. Every Indian home keeps a jar of these for chai time.",
    "tools": [
     "Big plate (paraat) to knead in",
@@ -248,7 +247,9 @@
     }
    ],
    "tip": "Fry on medium-low flame. On high flame they brown outside but stay soft inside.",
-   "storage": "Store in an airtight jar for 2 to 3 weeks."
+   "storage": "Store in an airtight jar for 2 to 3 weeks.",
+   "video": "assets/namak-pare.mp4",
+   "poster": "assets/namak-pare-poster.jpg"
   },
   {
    "title": "Masala Peanuts (Protein Snack)",
