@@ -85,7 +85,35 @@
     "A second pan for the milk",
     "Spatula (and some arm power 💪)"
    ],
-   "storage": "Best eaten hot. It keeps 1 to 2 days in the fridge; add a splash of milk and warm it up again."
+   "storage": "Best eaten hot. It keeps 1 to 2 days in the fridge; add a splash of milk and warm it up again.",
+   "before": "Keep everything measured and next to the stove before you start. Once the sooji is roasting, you can't walk away.",
+   "points": [
+    "Use fine sooji (barik rava) for a smooth halwa. Coarse sooji gives a grainier bite.",
+    "The milk must be hot when it goes in. Cold milk makes lumps and stops the cooking.",
+    "Sooji soaks up liquid as it cools, so take it off the flame while it still looks a little soft.",
+    "Ratio to remember: 1 part sooji, 3 parts milk. Double everything for a bigger batch.",
+    "Add the sugar only after the milk. Sugar added earlier burns quickly."
+   ],
+   "mistakes": [
+    [
+     "Lumpy halwa",
+     "Pour the milk slowly while stirring non-stop. Mash any lumps against the side of the pan."
+    ],
+    [
+     "Halwa turned hard",
+     "Stir in 2 to 3 tbsp warm milk on low flame and it softens again."
+    ],
+    [
+     "Tastes raw",
+     "The sooji wasn't roasted enough. Next time roast till golden and nutty."
+    ]
+   ],
+   "swaps": [
+    "Water instead of milk gives the classic prasad-style sheera.",
+    "Gur (jaggery) instead of sugar: add it at the very end with the flame off, or the milk can split.",
+    "Add a pinch of kesar soaked in warm milk for colour and smell."
+   ],
+   "serve": "Serve hot in small bowls with chopped nuts on top. Perfect for a quick dessert, puja prasad or a sudden craving."
   },
   {
    "title": "Besan Ke Laddoo",
@@ -139,7 +167,35 @@
     "Mixer for the sugar",
     "A big plate or thaal to mix in"
    ],
-   "storage": "Airtight jar, room temperature, up to 2 weeks. Pack a few in a box and gift them this sardi 🎁"
+   "storage": "Airtight jar, room temperature, up to 2 weeks. Pack a few in a box and gift them this sardi 🎁",
+   "before": "Set aside 1 hour in total, with 30 minutes of it at the stove. Use a heavy kadhai so the besan doesn't burn at the bottom.",
+   "points": [
+    "Use coarse besan (laddoo besan) if you can find it. It gives that grainy, melt-in-the-mouth texture.",
+    "The besan is ready when it smells nutty, turns deep golden and the ghee starts to separate at the sides.",
+    "Always use powdered sugar (bura), never granulated. Granules don't dissolve and feel gritty.",
+    "Wait till the besan is just warm. Too hot and the sugar melts; too cold and the laddoos won't hold.",
+    "Press each laddoo tightly in your palm first, then roll. That gives a smooth, crack-free shape."
+   ],
+   "mistakes": [
+    [
+     "Laddoos are crumbling",
+     "Mix in 1 to 2 tbsp warm melted ghee and roll again."
+    ],
+    [
+     "Raw, bitter taste",
+     "The besan was under-roasted. Put the mix back on low flame for a few more minutes before adding sugar."
+    ],
+    [
+     "Laddoos went flat",
+     "The mix was too hot when you added sugar. Chill it 10 minutes, then roll again."
+    ]
+   ],
+   "swaps": [
+    "Add 2 tbsp sooji while roasting for a little crunch.",
+    "Use gur powder instead of sugar for a deeper, caramel taste.",
+    "Mix in chopped pistachios or a pinch of nutmeg for festive boxes."
+   ],
+   "serve": "Serve one or two with chai, or pack 6 in a small box as a sardi or Diwali gift."
   },
   {
    "title": "Chowdi (Konkani Coconut Puri)",
@@ -195,7 +251,34 @@
    "tip": "Fold the chowdi the moment it comes out of the oil. Once it cools it turns crisp and will crack instead of folding.",
    "storage": "Keep in an airtight box for up to a week.",
    "video": "assets/chowdi.mp4",
-   "poster": "assets/chowdi-poster.jpg"
+   "poster": "assets/chowdi-poster.jpg",
+   "before": "Get the filling ready before you start frying. Once the puris come out of the oil, you only have a few seconds to fold them.",
+   "points": [
+    "Use dry coconut (sukha khopra / copra), not fresh coconut. Fresh coconut has moisture and makes the chowdi soggy.",
+    "Roll the puris as thin as you can. Thin puris turn crisp and flaky; thick ones stay chewy.",
+    "Pricking with a fork stops the puri from puffing up, so it stays flat for folding.",
+    "Fry for only about 15 seconds per side. You want a pale gold colour, not brown.",
+    "Keep the filling in a wide plate near the stove so you can sprinkle it quickly."
+   ],
+   "mistakes": [
+    [
+     "Chowdi cracks when folding",
+     "It cooled too much. Fold the moment it comes out of the oil."
+    ],
+    [
+     "Puri puffed up",
+     "Prick it more with the fork before frying."
+    ],
+    [
+     "Chowdi went soft the next day",
+     "Store only after it has cooled fully, in an airtight box."
+    ]
+   ],
+   "swaps": [
+    "Add a pinch of khus khus (poppy seeds) to the filling for extra crunch.",
+    "Use powdered gur instead of sugar for a more rustic taste."
+   ],
+   "serve": "Serve at room temperature with tea, or as a festive sweet for guests. They look lovely stacked on a plate."
   },
   {
    "title": "Shankarpale",
@@ -249,7 +332,34 @@
    "tip": "Fry on medium-low flame. Sugar browns fast, so on high flame they darken outside but stay soft inside.",
    "storage": "Store in an airtight jar for 2 to 3 weeks.",
    "video": "assets/shankarpale.mp4",
-   "poster": "assets/shankarpale-poster.jpg"
+   "poster": "assets/shankarpale-poster.jpg",
+   "before": "Make the sugar-ghee-water mix first and let it cool till just warm. Hot syrup cooks the maida and the dough turns sticky.",
+   "points": [
+    "Melt the sugar fully. Undissolved sugar burns in the oil and leaves dark spots.",
+    "The dough should be firm, not soft like roti dough. Soft dough soaks up oil.",
+    "Roll it about as thick as a 1 rupee coin. Too thin and they burn; too thick and they stay soft inside.",
+    "Put the pieces into hot oil, then lower the flame to medium-low and fry patiently.",
+    "They feel slightly soft when hot. They crisp up fully as they cool."
+   ],
+   "mistakes": [
+    [
+     "Shankarpale are soft",
+     "The flame was too high or the dough too soft. Fry the next batch slower."
+    ],
+    [
+     "Too oily",
+     "The oil wasn't hot enough when you added them, or the dough had too much ghee."
+    ],
+    [
+     "Too dark",
+     "Sugar browns fast. Lower the flame and take them out as soon as they turn golden."
+    ]
+   ],
+   "swaps": [
+    "Add 1 tbsp fine sooji to the maida for extra crunch.",
+    "Use half whole wheat atta and half maida for a slightly healthier version."
+   ],
+   "serve": "Serve with masala chai. Fill a big airtight dabba, and they last for weeks of evening snacks."
   },
   {
    "title": "Masala Peanuts (Protein Snack)",
@@ -299,7 +409,35 @@
    "tip": "Taste one after cooling, not straight from the oven: hot peanuts always feel soft. In an air fryer, 8 to 10 minutes at 170°C is enough.",
    "storage": "Keep in an airtight jar for up to 2 weeks.",
    "video": "assets/masala-peanuts.mp4",
-   "poster": "assets/masala-peanuts-poster.jpg"
+   "poster": "assets/masala-peanuts-poster.jpg",
+   "before": "Every microwave and oven heats differently. For your first batch, check the peanuts every 4 to 5 minutes.",
+   "points": [
+    "Wet peanuts help the masala stick, so don't dry them after washing.",
+    "Hing gives that chatpata, namkeen-shop taste. Just a pinch is enough.",
+    "Spread them in one single layer so they roast evenly.",
+    "Stir every few minutes, because peanuts at the edges roast faster.",
+    "They are ready when the skins look slightly dark and crack when you rub them."
+   ],
+   "mistakes": [
+    [
+     "Peanuts are soft",
+     "They need more time, or you tasted them hot. Let them cool fully first."
+    ],
+    [
+     "Masala fell off",
+     "The peanuts were too dry. Sprinkle a few drops of water, mix and roast again."
+    ],
+    [
+     "Burnt taste",
+     "The heat was too high. Lower it to 160°C and roast longer."
+    ]
+   ],
+   "swaps": [
+    "Add chaat masala and a squeeze of lemon after roasting for a tangy version.",
+    "Mix in 2 tbsp besan with the masala for a crispy coated peanut.",
+    "Add curry leaves in the last 3 minutes for a South Indian twist."
+   ],
+   "serve": "A great high-protein snack with chai, in tiffin boxes or while watching a movie."
   },
   {
    "title": "Strawberry Biscoff Cheesecake",
@@ -351,7 +489,35 @@
     }
    ],
    "tip": "Keep the cream cheese soft and the cream cold. Lumpy cream cheese or warm cream makes a runny filling.",
-   "storage": "Keep covered in the fridge for up to 3 days."
+   "storage": "Keep covered in the fridge for up to 3 days.",
+   "before": "Make it a day before you want to serve it. It needs at least 6 hours in the fridge, and it's even better overnight.",
+   "points": [
+    "Take the cream cheese out 30 minutes early so it is soft. Cold cream cheese makes lumps.",
+    "The whipping cream must be fridge-cold, or it won't whip.",
+    "Let the compote cool fully before swirling, or it will melt the filling.",
+    "Press the base firmly with the back of a spoon or a glass. A loose base breaks when you slice.",
+    "A tin with a loose base makes it easy to take out. With a regular tin, line it with butter paper."
+   ],
+   "mistakes": [
+    [
+     "Filling is runny",
+     "The cream wasn't whipped enough or the cream cheese was too warm. Chill longer, overnight if needed."
+    ],
+    [
+     "Base is crumbly",
+     "Add 1 more tbsp melted butter next time and press harder."
+    ],
+    [
+     "Swirl looks muddy",
+     "Swirl only 3 or 4 times. Less is more."
+    ]
+   ],
+   "swaps": [
+    "Use Marie or digestive biscuits if you can't find Biscoff.",
+    "Mango pulp makes a great swirl instead of strawberry compote.",
+    "Warm 1 tbsp Biscoff spread and drizzle it on top before serving."
+   ],
+   "serve": "Slice with a knife dipped in hot water and wiped dry for clean cuts. A perfect party or New Year dessert."
   }
  ],
  "note": {
