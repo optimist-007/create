@@ -48,7 +48,9 @@
    ],
    "audio": "assets/angela-song.mp3",
    "description": "A song for you which brings back memories from my childhood: the song from the app Talking Angela.",
-   "demo": false
+   "demo": false,
+   "kind": "song",
+   "length": "1 min 12 s"
   }
  ]
 }
