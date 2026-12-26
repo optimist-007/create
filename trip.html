@@ -60,7 +60,7 @@ function draw(){
     (sv?'<div class="slip"><small>Souvenir</small><img src="'+esc(sv.image)+'" alt="'+esc(sv.caption||'A souvenir')+'" loading="lazy">'+(sv.caption?'<p>'+esc(sv.caption)+'</p>':'')+'</div>':'')+
     (f?'<div class="slip"><small>Worth returning to</small><p><b>'+esc(f.title)+', '+esc(f.location)+'</b></p><p>'+esc(f.note)+'</p></div>':'')+
     tips.map(n=>'<div class="slip"><small>A little tip</small><p>'+esc(n)+'</p></div>').join('')+'</section>':'';
-  root.innerHTML=back+'<header class="trip-head"><small>Greetings from</small><h1>'+esc(p.join(' · ')||t.title)+'</h1></header>'+
+  root.innerHTML=back+'<header class="trip-head"><small>Greetings from</small><h1>'+esc(t.greeting||p.join(' · ')||t.title)+'</h1></header>'+
     letter(t.title,t.intro,[t.cover],t.year)+stops+kept+back;
   window.scrollTo(0,0);
 }

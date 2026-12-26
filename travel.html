@@ -186,7 +186,7 @@ const places=t=>stopsOf(t).map(s=>s.place).filter(Boolean);
 function card(t,n){
   const p=places(t),stamp=(stopsOf(t)[1]||stopsOf(t)[0]||{}).photos?.[0]||t.cover;
   return '<div class="pc" id="trip-'+n+'"><div class="pc-in">'+
-   '<button class="front" type="button" aria-label="Turn over the postcard: '+esc(t.title)+'"><img src="'+esc(t.cover)+'" alt="" loading="lazy"><span class="hint">Tap to turn over</span><span class="greet"><small>Greetings from</small><b>'+esc(p.join(' · ')||t.title)+'</b></span></button>'+
+   '<button class="front" type="button" aria-label="Turn over the postcard: '+esc(t.title)+'"><img src="'+esc(t.cover)+'" alt="" loading="lazy"><span class="hint">Tap to turn over</span><span class="greet"><small>Greetings from</small><b>'+esc(t.greeting||p.join(' · ')||t.title)+'</b></span></button>'+
    '<div class="face back"><div class="bk"><span class="stamp"><img src="'+esc(stamp)+'" alt="" loading="lazy"></span>'+(t.year?'<span class="pm">'+esc(t.year)+'</span>':'')+
    '<small>Postcard'+(t.year?' · '+esc(t.year):'')+'</small><h3>'+esc(t.title)+'</h3>'+(p.length?'<div class="chips">'+p.map(x=>'<span>'+esc(x)+'</span>').join('')+'</div>':'')+
    '<p class="msg2">'+esc(t.summary)+'</p><div class="acts2"><a href="trip.html#'+esc(t.slug)+'">Read the full story</a><button class="turn" type="button">Turn back</button></div></div></div></div></div>';

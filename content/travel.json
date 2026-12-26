@@ -64,6 +64,7 @@
     {
       "slug": "palakkad",
       "title": "Palakkad, the place I had been wishing for",
+      "greeting": "Palakkad, Kerala",
       "year": "2025–26",
       "cover": "assets/palakkad-sunset.jpg",
       "summary": "The temples, the people, waking up to Krishna bhajans, being surrounded by mountains and fields. It was everything I had been wishing for.",
@@ -101,7 +102,7 @@
           ]
         },
         {
-          "place": "Kerala",
+          "place": "Around Kerala",
           "photos": [
             "assets/palakkad-vadakkunnathan.jpg",
             "assets/palakkad-aazhimala.jpg"

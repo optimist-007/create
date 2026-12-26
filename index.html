@@ -267,7 +267,7 @@ document.querySelector('.chips').addEventListener('click',e=>{
 const load=u=>fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()});
 const fill=(id,html)=>{if(html)document.getElementById(id).innerHTML=html;else document.getElementById(id+'-section').hidden=true};
 load('content/travel.json').then(d=>fill('trips',(d.trips||[]).slice(-2).reverse().map(t=>
-  '<a href="trip.html#'+esc(t.slug)+'"><span class="shot"><img src="'+esc(t.cover)+'" alt=""><span class="greet"><small>Greetings from</small><b>'+esc((t.stops||[]).map(s=>s.place).filter(Boolean).join(' · ')||t.title)+'</b></span></span><span class="txt"><h3>'+esc(t.title)+'</h3><p>'+esc(t.summary)+'</p></span></a>').join(''))).catch(()=>fill('trips',''));
+  '<a href="trip.html#'+esc(t.slug)+'"><span class="shot"><img src="'+esc(t.cover)+'" alt=""><span class="greet"><small>Greetings from</small><b>'+esc(t.greeting||(t.stops||[]).map(s=>s.place).filter(Boolean).join(' · ')||t.title)+'</b></span></span><span class="txt"><h3>'+esc(t.title)+'</h3><p>'+esc(t.summary)+'</p></span></a>').join(''))).catch(()=>fill('trips',''));
 load('content/kitchen.json').then(d=>fill('dishes',(d.recipes||[]).filter(r=>r.front_photo&&!r.demo).slice(-4).reverse().map(r=>
   '<a href="kitchen.html#'+esc(encodeURIComponent(r.title))+'"><img src="'+esc(r.front_photo)+'" alt="" loading="lazy"><span class="txt"><small>'+esc(r.time)+'</small><h3>'+esc(r.title)+'</h3></span></a>').join(''))).catch(()=>fill('dishes',''));
 

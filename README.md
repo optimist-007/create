@@ -26,7 +26,7 @@ Add one more entry to the "trips" list in content/travel.json:
 }
 ```
 
-"souvenir", "favourite" and "tips" are optional. The new trip shows on the Travel page by itself.
+"souvenir", "favourite" and "tips" are optional. Add "greeting" (for example "Palakkad, Kerala") to choose the big "Greetings from" words on the postcard; without it the stop names are listed. The new trip shows on the Travel page by itself.
 
 ## Adding a review
 Add an entry to content/reviews.json with type ("Movie" or "Book"), title, year, excerpt and review (quote is optional). No picture is needed: the page draws a matching cover for it, so no film posters or book covers are used.
