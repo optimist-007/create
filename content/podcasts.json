@@ -37,6 +37,17 @@
    "spotify": "https://open.spotify.com/episode/7acdRky5O7oqD2DPESPaOY",
    "description": "Hello, I’m sharing this without overthinking, because perfection can wait. This is just me starting, even if it’s imperfect. Stay tuned and thank you for being here.",
    "demo": false
+  },
+  {
+   "title": "Angela song",
+   "category": "Random",
+   "topics": [
+    "Anything goes",
+    "Light-hearted chats"
+   ],
+   "audio": "assets/angela-song.m4a",
+   "description": "A short song clip: the first 48 seconds.",
+   "demo": false
   }
  ]
 }
