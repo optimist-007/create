@@ -18,6 +18,12 @@ body{background:var(--bg);color:var(--ink);font-family:var(--body)}
 .letter,.slip{--card:#f6ece4;--ink:#2a1a22;--muted:#6a5560;--line:rgba(42,26,34,.22);--blue:#2a5aa8;--red:#c8324a;color:#2a1a22}
 .trip-head small{color:var(--accent)}
 .back-link{color:var(--accent)}
+.snap:has(figcaption){padding-bottom:10px;margin:0}
+.snap figcaption{padding:8px 2px 0;color:#2a1a22;font:700 19px/1.15 var(--hand);text-align:center}
+/* Captioned photos sit side by side, so short stops leave no empty space */
+.letter .snapcol:has(figcaption){flex-direction:row;flex-wrap:nowrap;justify-content:center;align-items:flex-start;gap:16px}
+@media(min-width:761px){.letter .air:has(figcaption){grid-template-columns:minmax(0,1.15fr) 1px minmax(0,1fr)}}
+@media(max-width:760px){.snap figcaption{font-size:15px;margin:0 -4px}}
 </style>
 </head>
 <body>
@@ -47,8 +53,8 @@ function draw(){
   if(!t){root.innerHTML=back+'<p class="empty">This trip is still being written.</p>';return}
   document.title=t.title+' · Creative side';
   const p=places(t);
-  const letter=(title,text,photos,mark)=>'<section class="letter"><div class="air"><div class="text">'+(title?'<h2>'+esc(title)+'</h2>':'')+ps(text)+'</div><span class="rule"></span><div class="snapcol">'+(mark?'<span class="postmark">'+esc(mark)+'</span>':'')+(photos||[]).slice(0,2).map(ph=>'<figure class="snap"><img src="'+esc(ph)+'" alt="'+esc(title||t.title)+'" loading="lazy"></figure>').join('')+'</div></div></section>';
-  const stops=(t.stops||[]).map(s=>letter(s.place,s.text,s.photos,'')).join('');
+  const letter=(title,text,photos,mark,caps)=>'<section class="letter"><div class="air"><div class="text">'+(title?'<h2>'+esc(title)+'</h2>':'')+ps(text)+'</div><span class="rule"></span><div class="snapcol">'+(mark?'<span class="postmark">'+esc(mark)+'</span>':'')+(photos||[]).slice(0,2).map((ph,i)=>{const c=(caps||[])[i];return '<figure class="snap"><img src="'+esc(ph)+'" alt="'+esc(c||title||t.title)+'" loading="lazy">'+(c?'<figcaption>'+esc(c)+'</figcaption>':'')+'</figure>'}).join('')+'</div></div></section>';
+  const stops=(t.stops||[]).map(s=>letter(s.place,s.text,s.photos,'',s.captions)).join('');
   const f=t.favourite,sv=t.souvenir,tips=t.tips||[];
   const kept=(sv||f||tips.length)?'<section class="kept"><h2>Kept from the trip</h2>'+
     (sv?'<div class="slip"><small>Souvenir</small><img src="'+esc(sv.image)+'" alt="'+esc(sv.caption||'A souvenir')+'" loading="lazy">'+(sv.caption?'<p>'+esc(sv.caption)+'</p>':'')+'</div>':'')+
