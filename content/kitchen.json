@@ -6,7 +6,7 @@
    "num": "01 / Mithai",
    "short": "Desi sweets",
    "title": "Desi Sweets",
-   "text": "Halwa, laddoo, Konkani chowdi and the mithai we make at home for every small celebration."
+   "text": "Halwa, laddoo, chowdi and the mithai we make at home for every small celebration."
   },
   {
    "id": "snacks",
@@ -214,14 +214,14 @@
    }
   },
   {
-   "title": "Chowdi (Konkani Coconut Puri)",
+   "title": "Chowdi (Sweet Coconut Puri)",
    "shelf": "sweets",
    "time": "1 hr",
    "prep": "30 min",
    "cook": "30 min",
    "serves": "about 20",
    "level": "Medium",
-   "summary": "Maida + dry coconut + til = ? 🤔 A Konkani Deepawali sweet 🪔 Paper-thin fried puris folded with a sweet filling of dry coconut, til and sugar. Soft when hot, crisp when cool. 🤍",
+   "summary": "Maida + dry coconut + til = ? 🤔 Paper-thin fried puris folded with a sweet filling of dry coconut, til and sugar. Soft when hot, crisp when cool. 🤍",
    "tools": [
     "Big plate (paraat) to knead in",
     "Kadhai for frying",
@@ -266,8 +266,8 @@
    ],
    "tip": "Fold the chowdi the moment it comes out of the oil. Once it cools it turns crisp and will crack instead of folding.",
    "storage": "Keep in an airtight box for up to a week.",
-   "video": "assets/chowdi.mp4",
-   "poster": "assets/chowdi-poster.jpg", "front_photo": "assets/front-chowdi.jpg",
+   "photo": "assets/chowdi-photo.jpg",
+   "front_photo": "assets/front-chowdi.jpg",
    "before": "Get the filling ready before you start frying. Once the puris come out of the oil, you only have a few seconds to fold them.",
    "points": [
     "Use dry coconut (sukha khopra / copra), not fresh coconut. Fresh coconut has moisture and makes the chowdi soggy.",
