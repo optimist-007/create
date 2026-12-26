@@ -20,7 +20,7 @@
    "num": "03 / The everyday",
    "short": "Everyday cooking",
    "title": "Everyday Cooking",
-   "text": "Comfort food, meals and dishes made at home."
+   "text": "Quick breakfasts, comfort food and meals made at home."
   },
   {
    "id": "baking",
@@ -113,7 +113,15 @@
     "Gur (jaggery) instead of sugar: add it at the very end with the flame off, or the milk can split.",
     "Add a pinch of kesar soaked in warm milk for colour and smell."
    ],
-   "serve": "Serve hot in small bowls with chopped nuts on top. Perfect for a quick dessert, puja prasad or a sudden craving."
+   "serve": "Serve hot in small bowls with chopped nuts on top. Perfect for a quick dessert, puja prasad or a sudden craving.",
+   "nutrition": {
+    "per": "per bowl (1 of 3)",
+    "kcal": 360,
+    "protein": 8,
+    "carbs": 49,
+    "fat": 15,
+    "fibre": 1
+   }
   },
   {
    "title": "Besan Ke Laddoo",
@@ -195,7 +203,15 @@
     "Use gur powder instead of sugar for a deeper, caramel taste.",
     "Mix in chopped pistachios or a pinch of nutmeg for festive boxes."
    ],
-   "serve": "Serve one or two with chai, or pack 6 in a small box as a sardi or Diwali gift."
+   "serve": "Serve one or two with chai, or pack 6 in a small box as a sardi or Diwali gift.",
+   "nutrition": {
+    "per": "per laddoo (1 of 13)",
+    "kcal": 185,
+    "protein": 2,
+    "carbs": 20,
+    "fat": 11,
+    "fibre": 1
+   }
   },
   {
    "title": "Chowdi (Konkani Coconut Puri)",
@@ -278,7 +294,15 @@
     "Add a pinch of khus khus (poppy seeds) to the filling for extra crunch.",
     "Use powdered gur instead of sugar for a more rustic taste."
    ],
-   "serve": "Serve at room temperature with tea, or as a festive sweet for guests. They look lovely stacked on a plate."
+   "serve": "Serve at room temperature with tea, or as a festive sweet for guests. They look lovely stacked on a plate.",
+   "nutrition": {
+    "per": "per chowdi (1 of 20)",
+    "kcal": 135,
+    "protein": 2,
+    "carbs": 16,
+    "fat": 7,
+    "fibre": 1
+   }
   },
   {
    "title": "Shankarpale",
@@ -359,7 +383,15 @@
     "Add 1 tbsp fine sooji to the maida for extra crunch.",
     "Use half whole wheat atta and half maida for a slightly healthier version."
    ],
-   "serve": "Serve with masala chai. Fill a big airtight dabba, and they last for weeks of evening snacks."
+   "serve": "Serve with masala chai. Fill a big airtight dabba, and they last for weeks of evening snacks.",
+   "nutrition": {
+    "per": "per small bowl (1/12 of the batch)",
+    "kcal": 245,
+    "protein": 3,
+    "carbs": 28,
+    "fat": 13,
+    "fibre": 1
+   }
   },
   {
    "title": "Masala Peanuts (Protein Snack)",
@@ -437,7 +469,15 @@
     "Mix in 2 tbsp besan with the masala for a crispy coated peanut.",
     "Add curry leaves in the last 3 minutes for a South Indian twist."
    ],
-   "serve": "A great high-protein snack with chai, in tiffin boxes or while watching a movie."
+   "serve": "A great high-protein snack with chai, in tiffin boxes or while watching a movie.",
+   "nutrition": {
+    "per": "per ¼ cup",
+    "kcal": 215,
+    "protein": 10,
+    "carbs": 6,
+    "fat": 19,
+    "fibre": 3
+   }
   },
   {
    "title": "Strawberry Biscoff Cheesecake",
@@ -517,11 +557,105 @@
     "Mango pulp makes a great swirl instead of strawberry compote.",
     "Warm 1 tbsp Biscoff spread and drizzle it on top before serving."
    ],
-   "serve": "Slice with a knife dipped in hot water and wiped dry for clean cuts. A perfect party or New Year dessert."
+   "serve": "Slice with a knife dipped in hot water and wiped dry for clean cuts. A perfect party or New Year dessert.",
+   "nutrition": {
+    "per": "per slice (1 of 8)",
+    "kcal": 335,
+    "protein": 3,
+    "carbs": 21,
+    "fat": 27,
+    "fibre": 0.5
+   }
+  },
+  {
+   "title": "Sprouts Tempeh Breakfast Bowl",
+   "shelf": "everyday",
+   "time": "10 min",
+   "prep": "Sprout 1–2 days ahead",
+   "cook": "10 min",
+   "serves": "1 bowl",
+   "level": "Super easy",
+   "video": "assets/sprouts-tempeh-bowl.mp4",
+   "poster": "assets/sprouts-tempeh-bowl.jpg",
+   "video_note": "Animated video made with AI. The recipe is mine 🤍",
+   "summary": "High-protein breakfast, no protein powder 💪 Moong sprouts and golden tempeh tossed with dhania chutney. About 20 g of protein in one bowl, ready in 10 minutes.",
+   "before": "Start the moong 1 to 2 days before: soak it the night before, then let it sprout. On the morning itself, it's just 10 minutes.",
+   "tools": [
+    "A bowl for soaking",
+    "A damp cotton cloth or a sprout maker",
+    "Kadhai or frying pan with a lid",
+    "Spatula"
+   ],
+   "ingredients": [
+    "¼ cup whole green moong (dry), which gives about 1 cup of sprouts",
+    "¼ cup tempeh, cut into small cubes",
+    "2 tsp ghee",
+    "2 tbsp ready-made dhania (coriander) chutney, I use iD Fresh",
+    "Salt, only if needed (the chutney is already salted)"
+   ],
+   "method": [
+    {
+     "step": "The night before: wash the moong and soak it in plenty of water.",
+     "time": "8 hrs"
+    },
+    {
+     "step": "Drain the water, tie the moong in a damp cloth and leave it in a warm spot till small white tails appear. Rinse once or twice in between.",
+     "time": "12 to 24 hrs"
+    },
+    {
+     "step": "In the morning, heat the ghee and stir-fry the tempeh cubes on medium flame till golden on all sides.",
+     "time": "4 to 5 min"
+    },
+    {
+     "step": "Add the sprouts and a splash of water. Cover and cook till steaming hot and just tender.",
+     "time": "4 to 5 min"
+    },
+    {
+     "step": "Switch off the flame, mix in the dhania chutney and serve. Breakfast ready! 😍",
+     "time": "1 min"
+    }
+   ],
+   "points": [
+    "Rinse the sprouts while they grow. Unrinsed sprouts start to smell sour.",
+    "Sprouts are ready when the tails are about 1 cm long. Longer tails turn bitter.",
+    "Tempeh is fermented soybean cake, not tofu. You'll find it in the fridge section of big stores or online.",
+    "Add the chutney only after switching off the flame, so it stays bright green and fresh.",
+    "Make a bigger batch of sprouts and keep them in the fridge for 2 to 3 days of quick breakfasts."
+   ],
+   "mistakes": [
+    [
+     "Sprouts aren't growing",
+     "The spot is too cold or the cloth dried out. Keep the cloth damp and move it somewhere warmer."
+    ],
+    [
+     "Tempeh tastes bitter",
+     "Steam it for 5 minutes before frying. It takes away the slight bitterness."
+    ],
+    [
+     "Bowl feels dry",
+     "Add one more spoon of chutney or a splash of water."
+    ]
+   ],
+   "swaps": [
+    "Paneer cubes instead of tempeh (slightly less protein, still tasty).",
+    "Add chopped onion, a squeeze of lemon or a green chilli for extra zing.",
+    "Use homemade green chutney instead of ready-made."
+   ],
+   "serve": "Serve hot in a bowl with a cup of chai. It also packs well in a tiffin for office or college.",
+   "storage": "Best eaten fresh. Raw sprouts keep for 2 to 3 days in the fridge in a closed box.",
+   "nutrition": {
+    "per": "per bowl",
+    "kcal": 370,
+    "protein": 21,
+    "carbs": 37,
+    "fat": 17,
+    "fibre": 9
+   }
   }
  ],
  "note": {
   "quote": "A good recipe is a starting point. The best part is making it your own.",
   "label": "Kitchen note no. 001"
- }
+ },
+ "nutrition_note": "Nutrition values are estimates, worked out from the ingredient amounts in each recipe using standard values (USDA). The real numbers change with your brands, portion sizes and how much oil the fried recipes soak up."
 }

@@ -224,6 +224,14 @@ button.category[aria-pressed="true"]{outline:2px solid var(--accent)!important;b
 .fixes{margin:0;font-size:.86rem}
 .fixes dt{font-weight:700;color:var(--ink);margin-top:8px}
 .fixes dd{margin:2px 0 0;color:var(--muted)}
+.nutri{margin:10px 0 4px;padding:10px 12px;border:1px dashed var(--line);border-radius:10px}
+.nutri-head{font-size:.8rem;margin-bottom:6px}
+.nutri-head b{color:var(--accent);font:700 10px/1 var(--body);letter-spacing:.14em;text-transform:uppercase}
+.nutri-head span{color:var(--muted)}
+.nutri ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 14px}
+.nutri li{display:flex;flex-direction:column;font-size:.72rem;color:var(--muted)}
+.nutri li b{font-size:.92rem;color:var(--ink)}
+.vnote{font-size:.75rem!important;font-style:italic;margin-top:4px!important}
 .category .count{display:inline-block;margin-top:12px;font:700 10px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
 .recipe-video{background:#0d080b;display:flex;align-items:flex-start;justify-content:center;min-height:225px}
 .recipe-video video{display:block;width:100%;height:auto;max-height:560px;aspect-ratio:9/16;object-fit:contain;background:#0d080b}
@@ -253,6 +261,7 @@ button.category[aria-pressed="true"]{outline:2px solid var(--accent)!important;b
 <div class="section-heading"><div><div class="eyebrow" id="recipeLabel">From the kitchen</div><h2 id="recipeTitle">Every recipe,<br>shelf by shelf.</h2></div><p id="recipeNote"></p></div>
 <div class="recipe-grid" id="recipes"><p class="empty">Setting the table…</p></div>
 <button class="show-all" id="showAll" type="button">Show every recipe</button>
+<p class="demo-note" id="nutriNote" hidden></p>
 <p class="demo-note" id="demoNote" hidden></p>
 </section>
 <aside class="note" id="note" hidden><blockquote id="noteText"></blockquote><span id="noteLabel"></span></aside>
@@ -276,8 +285,11 @@ function card(r){
   const item=x=>typeof x==='string'?esc(x):esc(x&&x.step)+(x&&x.time?' <em class="step-time">⏱ '+esc(x.time)+'</em>':'');
   const list=(a,tag)=>Array.isArray(a)&&a.length?'<'+tag+' class="ticks">'+a.map(x=>'<li><label class="tick"><input type="checkbox"><span>'+item(x)+'</span></label></li>').join('')+'</'+tag+'>':'<p>To be added.</p>';
   const facts=[['Prep',r.prep],['Cook',r.cook],['Rest',r.rest],['Total',r.prep||r.cook?r.time:''],['Makes',r.serves],['Level',r.level]].filter(f=>f[1]);
+  const n=r.nutrition;
+  const nutHTML=n?'<div class="nutri"><div class="nutri-head"><b>Nutrition</b> <span>'+esc(n.per)+' · estimate</span></div><ul>'+[['Calories',n.kcal,' kcal'],['Protein',n.protein,' g'],['Carbs',n.carbs,' g'],['Fat',n.fat,' g'],['Fibre',n.fibre,' g']].filter(x=>x[1]!=null).map(x=>'<li><b>'+esc(x[1])+esc(x[2])+'</b><span>'+x[0]+'</span></li>').join('')+'</ul></div>':'';
+  const vnote=r.video_note?'<p class="vnote">'+esc(r.video_note)+'</p>':'';
   const factHTML=facts.length?'<dl class="facts">'+facts.map(f=>'<div><dt>'+f[0]+'</dt><dd>'+esc(f[1])+'</dd></div>').join('')+'</dl>':'';
-  return '<article class="recipe-card">'+art+'<div class="recipe-copy"><div class="recipe-meta">'+meta.toUpperCase()+'</div><h3>'+esc(r.title)+'</h3><p>'+esc(r.summary)+'</p>'+factHTML+'<details><summary>Open ingredients &amp; method</summary><p class="hint">Get everything out first, then tick things off as you go.</p>'+(r.before?'<p class="before"><b>Before you start:</b> '+esc(r.before)+'</p>':'')+(Array.isArray(r.tools)&&r.tools.length?'<h4>You will need</h4><ul>'+r.tools.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>':'')+'<h4>Ingredients</h4>'+list(r.ingredients,'ul')+'<h4>Let\'s make it</h4>'+list(r.method,'ol')+(r.tip?'<h4>My note</h4><p>'+esc(r.tip)+'</p>':'')+(Array.isArray(r.points)&&r.points.length?'<h4>Points to remember</h4><ul class="points">'+r.points.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>':'')+(Array.isArray(r.mistakes)&&r.mistakes.length?'<h4>If something goes wrong</h4><dl class="fixes">'+r.mistakes.map(m=>'<dt>'+esc(m[0])+'</dt><dd>'+esc(m[1])+'</dd>').join('')+'</dl>':'')+(Array.isArray(r.swaps)&&r.swaps.length?'<h4>Swaps &amp; twists</h4><ul>'+r.swaps.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>':'')+(r.serve?'<h4>How to serve</h4><p>'+esc(r.serve)+'</p>':'')+(r.storage?'<h4>Storing it</h4><p>'+esc(r.storage)+'</p>':'')+'</details></div></article>';
+  return '<article class="recipe-card">'+art+'<div class="recipe-copy"><div class="recipe-meta">'+meta.toUpperCase()+'</div><h3>'+esc(r.title)+'</h3><p>'+esc(r.summary)+'</p>'+vnote+factHTML+nutHTML+'<details><summary>Open ingredients &amp; method</summary><p class="hint">Get everything out first, then tick things off as you go.</p>'+(r.before?'<p class="before"><b>Before you start:</b> '+esc(r.before)+'</p>':'')+(Array.isArray(r.tools)&&r.tools.length?'<h4>You will need</h4><ul>'+r.tools.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>':'')+'<h4>Ingredients</h4>'+list(r.ingredients,'ul')+'<h4>Let\'s make it</h4>'+list(r.method,'ol')+(r.tip?'<h4>My note</h4><p>'+esc(r.tip)+'</p>':'')+(Array.isArray(r.points)&&r.points.length?'<h4>Points to remember</h4><ul class="points">'+r.points.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>':'')+(Array.isArray(r.mistakes)&&r.mistakes.length?'<h4>If something goes wrong</h4><dl class="fixes">'+r.mistakes.map(m=>'<dt>'+esc(m[0])+'</dt><dd>'+esc(m[1])+'</dd>').join('')+'</dl>':'')+(Array.isArray(r.swaps)&&r.swaps.length?'<h4>Swaps &amp; twists</h4><ul>'+r.swaps.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>':'')+(r.serve?'<h4>How to serve</h4><p>'+esc(r.serve)+'</p>':'')+(r.storage?'<h4>Storing it</h4><p>'+esc(r.storage)+'</p>':'')+'</details></div></article>';
 }
 function draw(){
   const order=id=>{const i=data.shelves.findIndex(x=>x.id===id);return i<0?99:i};
@@ -296,6 +308,7 @@ fetch('content/kitchen.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;retur
   data={shelves:Array.isArray(d.shelves)?d.shelves:[],recipes:Array.isArray(d.recipes)?d.recipes:[]};
   $('shelves').innerHTML=data.shelves.map(s=>'<button class="category" type="button" aria-pressed="false" data-id="'+esc(s.id)+'"><span class="num">'+esc(s.num)+'</span><div><h3>'+esc(s.title)+'</h3><p>'+esc(s.text)+'</p><span class="count">'+(n=>n?n+(n>1?' recipes':' recipe'):'Coming soon')(data.recipes.filter(r=>r.shelf===s.id).length)+'</span></div><span class="arrow" aria-hidden="true">↗</span></button>').join('');
   if(d.intro)$('recipeNote').textContent=d.intro;
+  if(d.nutrition_note){$('nutriNote').hidden=false;$('nutriNote').textContent=d.nutrition_note;}
   if(data.recipes.some(r=>r.demo)){$('demoNote').hidden=false;$('demoNote').textContent=data.recipes.every(r=>r.demo)?'These recipes are samples for now. They will be swapped for real ones.':'Recipes marked Demo are samples for now. They will be swapped for real ones.';}
   if(d.note&&d.note.quote){$('note').hidden=false;$('noteText').textContent='“'+d.note.quote+'”';$('noteLabel').textContent=d.note.label||'';}
   draw();
