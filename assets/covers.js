@@ -52,6 +52,12 @@ window.COVER_ART={
   '<circle cx="40" cy="71" r="1"/><circle cx="44" cy="74" r="1"/><circle cx="38" cy="75" r="1"/><circle cx="60" cy="71" r="1"/><circle cx="56" cy="74" r="1"/><circle cx="62" cy="75" r="1"/>'+
   '<path d="M44 61Q50 58 56 61Q53 67 50 68Q47 67 44 61Z" fill="#e7889a" stroke="currentColor" stroke-width="1.6"/>'+
   '<path d="M50 68v5M50 73q-4 4-8 2M50 73q4 4 8 2M34 70l-14-2M34 74l-13 3M66 70l14-2M66 74l13 3" stroke="currentColor" stroke-width="1.6" fill="none"/>'),
+ foodrain:s(/* a cloud raining meatballs onto a plate of spaghetti */'<path d="M24 42a13 13 0 0 1 2-26a18 18 0 0 1 33-5a15 15 0 0 1 20 10a11 11 0 0 1-1 21Z"/>'+
+  '<path d="M30 48v7M50 47v5M70 48v7M40 62v5M61 61v5" stroke="currentColor" stroke-width="2" opacity=".6"/>'+
+  '<circle cx="30" cy="62" r="6" fill="'+A+'"/><circle cx="50" cy="59" r="6" fill="'+A+'"/><circle cx="70" cy="62" r="6" fill="'+A+'"/>'+
+  '<path d="M26 84Q28 70 50 70Q72 70 74 84Z" fill="#f2c867"/><path d="M32 82q4-9 14-7M42 83q6-10 18-5M56 83q4-6 12-3" stroke="#b9822c" stroke-width="1.8" fill="none"/>'+
+  '<circle cx="43" cy="73" r="6" fill="'+A+'"/><circle cx="57" cy="74" r="6" fill="'+A+'"/>'+
+  '<path d="M14 83h72q-6 11-18 11H32Q20 94 14 83Z"/>'),
  reel:s('<circle cx="50" cy="50" r="32"/>'+[0,72,144,216,288].map(a=>{const r=a*Math.PI/180;return '<circle cx="'+(50+17*Math.cos(r)).toFixed(1)+'" cy="'+(50+17*Math.sin(r)).toFixed(1)+'" r="7" fill="'+B+'"/>';}).join('')+
   '<circle cx="50" cy="50" r="5" fill="'+A+'"/><path d="M82 50q8 20-10 34" stroke="'+A+'" stroke-width="4" fill="none"/>'),
  book:s('<path d="M50 30Q34 20 14 24V78Q34 74 50 84Z"/><path d="M50 30Q66 20 86 24V78Q66 74 50 84Z" opacity=".8"/>'+
