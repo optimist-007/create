@@ -162,6 +162,7 @@ footer a{color:var(--accent)!important}
 .episodes-head{border-bottom-color:var(--line)!important}
 .episode{background:var(--card)!important;border:1px solid var(--line)!important;border-radius:14px!important}
 .episode .player{background:#140d12!important;border-radius:10px!important;overflow:hidden}
+.player.spotify-player{aspect-ratio:auto;height:152px;background:transparent!important}.spotify-player iframe{display:block;width:100%;height:152px;border:0}.episode .ext{display:inline-block;margin-top:6px;color:var(--accent);font-weight:700;font-size:.9rem}
 .demo-player{color:var(--accent)!important}
 dialog{background:#f6ece4!important;color:#2a1a22!important;border:0!important;border-radius:16px!important}
 dialog::backdrop{background:rgba(8,5,7,.82)!important}
@@ -295,13 +296,15 @@ const $=id=>document.getElementById(id);let episodes=[],activeCategory="All",act
 let topics={"Daily life":["Friendship","Relationships","Family","Work & study","Everyday stories","Personal experiences"],"Motivation":["Goals","Discipline","Confidence","Starting again","Learning & growth","Creative life"],"Random":["Unexpected conversations","Curiosities","Light-hearted chats","Anything goes"]};
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function idOf(url){try{const u=new URL(url);if(u.hostname==="youtu.be")return u.pathname.slice(1);if(u.hostname.endsWith("youtube.com"))return u.searchParams.get("v")||u.pathname.split("/").filter(Boolean).pop()}catch(e){}return""}
+function spotifyOf(url){try{const u=new URL(url);const m=u.hostname==="open.spotify.com"&&u.pathname.match(/^\/episode\/([A-Za-z0-9]{22})$/);return m?m[1]:""}catch(e){}return""}
 function render(list,title){
  $("episodeTitle").textContent=title;
- $("episodeCount").textContent=list.length+" EPISODES";
+ $("episodeCount").textContent=list.length+(list.length===1?" EPISODE":" EPISODES");
  $("episodeGrid").innerHTML=list.length?'<div class="episode-grid">'+list.map((x,i)=>{
   const id=idOf(x.youtube);
-  const player=x.audio?'<div class="player audio-player"><audio controls preload="none" src="'+esc(x.audio)+'"></audio></div>':id?'<div class="player"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'" title="'+esc(x.title||"Podcast episode")+'" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>':'<div class="player demo-player"><span>♫</span><strong>EPISODE COMING SOON</strong><small>Sample slot for a future recording</small></div>';
-  return '<article class="episode">'+player+'<div class="label">'+esc(x.category||"PODCAST")+' · '+String(i+1).padStart(2,"0")+(x.demo?' · DEMO':'')+'</div><h3>'+esc(x.title||"Untitled episode")+'</h3><p>'+esc(x.description||"")+'</p></article>';
+  const sp=spotifyOf(x.spotify);
+  const player=sp?'<div class="player spotify-player"><iframe loading="lazy" src="https://open.spotify.com/embed/episode/'+sp+'" title="'+esc(x.title||"Podcast episode")+'" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></div>':x.audio?'<div class="player audio-player"><audio controls preload="none" src="'+esc(x.audio)+'"></audio></div>':id?'<div class="player"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'" title="'+esc(x.title||"Podcast episode")+'" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>':'<div class="player demo-player"><span>♫</span><strong>EPISODE COMING SOON</strong><small>Sample slot for a future recording</small></div>';
+  return '<article class="episode">'+player+'<div class="label">'+(x.show?esc(x.show)+' · ':'')+esc(x.category||"PODCAST")+' · '+String(i+1).padStart(2,"0")+(x.demo?' · DEMO':'')+'</div><h3>'+esc(x.title||"Untitled episode")+'</h3><p>'+esc(x.description||"")+'</p>'+(sp?'<a class="ext" href="https://open.spotify.com/episode/'+sp+'" target="_blank" rel="noopener noreferrer">Listen on Spotify ↗</a>':'')+'</article>';
  }).join("")+'</div>':'<div class="empty">No episodes match this selection yet. Choose another topic or browse all episodes.</div>';
 }
 function openPicker(category){activeCategory=category;$("modalTitle").textContent=category;$("modalPrompt").textContent=category==="Random"?"Pick the kind of unexpected conversation you feel like hearing.":"Choose one or more topics. You can change this selection any time.";const opts=topics[category];$("topicList").innerHTML=opts.map(t=>'<label class="topic"><input type="checkbox" value="'+esc(t)+'"><span>'+esc(t)+'</span></label>').join("");$("topicDialog").showModal()}
@@ -315,7 +318,7 @@ function selectCategory(category){
  if(!episodesLoaded){$("episodeGrid").innerHTML='<div class="empty">Loading your episodes…</div>';document.querySelector(".episodes").scrollIntoView({behavior:"smooth",block:"start"});return}
  const list=episodes.filter(x=>String(x.category||"").trim().toLocaleLowerCase()===category.trim().toLocaleLowerCase());
  render(list.length?list:episodes.filter(x=>String(x.category||"").trim()),category+" episodes");
- $("episodeCount").textContent=list.length+" EPISODES";
+ $("episodeCount").textContent=list.length+(list.length===1?" EPISODE":" EPISODES");
  document.querySelector(".episodes").scrollIntoView({behavior:"smooth",block:"start"});
 }
 document.querySelectorAll(".choice").forEach(b=>b.addEventListener("click",()=>{selectCategory(b.dataset.category);$("refine").classList.add("show");const sc=document.querySelector(".podcast-scene");if(sc)sc.classList.add("live")}));
