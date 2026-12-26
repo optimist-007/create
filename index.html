@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Creative side</title>
-<meta name="claude:search" content="A personal culture site whose home page is a dark cinema-style wall of film and book reviews, each shown on a simple matching cover drawn by the page. Visitors filter movies or books and open a review on a ticket-shaped card. It also shows favourite film lines, what is on repeat and a few things lately.">
-<meta name="description" content="Notes on films, books and the stories that stay with me after the last scene or page.">
+<meta name="claude:search" content="A personal culture site whose home page is a dark cinema-style wall of film and book reviews, each shown on a simple matching cover drawn by the page. Above the wall, postcards lead to the travel stories and photo cards lead to the recipes. Visitors filter movies or books and open a review on a ticket-shaped card. It also shows favourite film lines, what is on repeat and a few things lately.">
+<meta name="description" content="Notes on films, books and the stories that stay with me after the last scene or page, with travel postcards and recipes from my kitchen.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/base.css">
@@ -63,6 +63,29 @@
 .flip button{width:44px;height:44px;border-radius:50%;border:2px solid var(--on-accent);background:transparent;color:var(--on-accent);font-size:24px;cursor:pointer}
 .flip button:hover{background:var(--on-accent);color:var(--accent)}
 @media(max-width:620px){.lines .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* Also showing: the travel stories and recipes, on the front page */
+.also .head a{color:var(--accent);font-weight:700;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.also .head a:hover{text-decoration:underline}
+.trips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.dishes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.trips a,.dishes a{display:block;overflow:hidden;border-radius:14px;background:#1e141a;border:1px solid var(--line);text-decoration:none;transition:transform .25s}
+.trips a:hover,.dishes a:hover{transform:translateY(-6px)}
+.trips .shot{position:relative;display:block;aspect-ratio:16/9;overflow:hidden}
+.trips img,.dishes img{width:100%;height:100%;object-fit:cover}
+.trips .greet{position:absolute;inset:auto 0 0;padding:56px 20px 16px;background:linear-gradient(transparent,rgba(12,6,10,.88));color:#fff}
+.trips .greet small{display:block;font-weight:700;color:var(--accent)}
+.trips .greet b{display:block;font:400 clamp(24px,2.8vw,36px)/1.1 var(--title)}
+.also .txt{display:block;padding:16px 20px 18px}
+.also h3{margin:0;font:400 22px/1.2 var(--title)}
+.also p{margin:0}
+.also .txt p{margin-top:8px;color:var(--muted);font-size:15px;line-height:1.55;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.also .head p{margin-top:8px}
+.dishes img{aspect-ratio:4/3;height:auto}
+.dishes .txt small{color:var(--accent);font-weight:700;font-size:14px}
+.dishes h3{font-size:20px;margin-top:2px}
+@media(max-width:900px){.dishes{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
+@media(max-width:620px){.trips{grid-template-columns:minmax(0,1fr);gap:14px}.dishes .txt{padding:12px 14px 14px}.dishes h3{font-size:18px}.trips .txt p{-webkit-line-clamp:2}}
 
 /* The wall */
 .head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin:64px 0 24px}
@@ -122,7 +145,7 @@ dialog::backdrop{background:transparent}
 <body>
 <header class="rooms"><div class="wrap">
  <a class="brand" href="index.html">Creative side</a>
- <nav aria-label="Rooms"><a href="index.html" aria-current="page">Reviews</a><a href="travel.html">Travel</a><a href="podcast.html">Podcast</a><a href="kitchen.html">Kitchen</a></nav>
+ <nav aria-label="Rooms"><a href="index.html" aria-current="page">Reviews</a><a href="travel.html">Travel</a><a href="kitchen.html">Kitchen</a></nav>
 </div></header>
 
 <main>
@@ -171,6 +194,16 @@ dialog::backdrop{background:transparent}
 <section class="lines" aria-label="Lines that stayed"><div class="wrap"><small>Lines that stayed</small><figure id="line"></figure><div class="flip"><button type="button" id="prev" aria-label="Previous line">‹</button><button type="button" id="next" aria-label="Next line">›</button></div></div></section>
 
 <div class="wrap">
+ <section class="also" id="trips-section">
+  <div class="head"><div><h2>Postcards from my trips</h2><p>The places I have been, and what they left with me.</p></div><a href="travel.html">All travel stories →</a></div>
+  <div class="trips" id="trips"></div>
+ </section>
+
+ <section class="also" id="dishes-section">
+  <div class="head"><div><h2>From my kitchen</h2><p>Every recipe comes with its video.</p></div><a href="kitchen.html">All recipes →</a></div>
+  <div class="dishes" id="dishes"></div>
+ </section>
+
  <section id="wall-section">
   <div class="head">
    <div><h2 id="wall">The poster wall</h2><p>Tap a poster to read the review.</p></div>
@@ -195,7 +228,7 @@ dialog::backdrop{background:transparent}
 
 <footer class="foot"><div class="wrap">
  <span>Made for things that linger.</span>
- <nav aria-label="Rooms"><a href="index.html">Reviews</a><a href="travel.html">Travel</a><a href="podcast.html">Podcast</a><a href="kitchen.html">Kitchen</a></nav>
+ <nav aria-label="Rooms"><a href="index.html">Reviews</a><a href="travel.html">Travel</a><a href="kitchen.html">Kitchen</a></nav>
 </div></footer>
 
 <script>
@@ -234,6 +267,14 @@ document.querySelector('.chips').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;filter=b.dataset.f;
   document.querySelectorAll('.chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw();
 });
+
+/* Travel and recipes: the newest are last in their files, so they are shown first here */
+const load=u=>fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()});
+const fill=(id,html)=>{if(html)document.getElementById(id).innerHTML=html;else document.getElementById(id+'-section').hidden=true};
+load('content/travel.json').then(d=>fill('trips',(d.trips||[]).slice(-2).reverse().map(t=>
+  '<a href="trip.html#'+esc(t.slug)+'"><span class="shot"><img src="'+esc(t.cover)+'" alt=""><span class="greet"><small>Greetings from</small><b>'+esc((t.stops||[]).map(s=>s.place).filter(Boolean).join(' · ')||t.title)+'</b></span></span><span class="txt"><h3>'+esc(t.title)+'</h3><p>'+esc(t.summary)+'</p></span></a>').join(''))).catch(()=>fill('trips',''));
+load('content/kitchen.json').then(d=>fill('dishes',(d.recipes||[]).filter(r=>r.front_photo&&!r.demo).slice(-4).reverse().map(r=>
+  '<a href="kitchen.html#'+esc(encodeURIComponent(r.title))+'"><img src="'+esc(r.front_photo)+'" alt="" loading="lazy"><span class="txt"><small>'+esc(r.time)+'</small><h3>'+esc(r.title)+'</h3></span></a>').join(''))).catch(()=>fill('dishes',''));
 
 fetch('content/reviews.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
   all=d.reviews||[];draw();

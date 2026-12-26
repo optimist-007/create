@@ -213,6 +213,7 @@ button.category[aria-pressed="true"]{outline:2px solid var(--accent)!important;b
 .tick input:checked+span{text-decoration:line-through;color:var(--muted)}
 .hint{font-size:.8rem!important;margin:10px 0 0!important}
 .pick{margin-top:16px!important}
+.recipe-card{scroll-margin-top:50px}
 .recipe-card.picked{outline:2px solid var(--accent);outline-offset:4px}
 .facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin:14px 0 4px}
 .facts div{padding:8px 10px;border:1px solid var(--line);border-radius:10px}
@@ -243,7 +244,7 @@ button.category[aria-pressed="true"]{outline:2px solid var(--accent)!important;b
 <body>
 <header class="rooms"><div class="wrap">
  <a class="brand" href="index.html">Creative side</a>
- <nav aria-label="Rooms"><a href="index.html">Reviews</a><a href="travel.html">Travel</a><a href="podcast.html">Podcast</a><a href="kitchen.html" aria-current="page">Kitchen</a></nav>
+ <nav aria-label="Rooms"><a href="index.html">Reviews</a><a href="travel.html">Travel</a><a href="kitchen.html" aria-current="page">Kitchen</a></nav>
 </div></header>
 <main class="page">
 <header class="hero">
@@ -304,6 +305,15 @@ function draw(){
 $('shelves').addEventListener('click',e=>{const b=e.target.closest('.category');if(!b)return;shelf=shelf===b.dataset.id?'':b.dataset.id;draw();$('recipe-cards').scrollIntoView({behavior:'smooth',block:'start'})});
 $('showAll').addEventListener('click',()=>{shelf='';draw()});
 $('pickRecipe').addEventListener('click',()=>{if(!data.recipes.length)return;shelf='';draw();const cards=document.querySelectorAll('#recipes .recipe-card');const c=cards[Math.floor(Math.random()*cards.length)];if(!c)return;cards.forEach(x=>x.classList.remove('picked'));c.classList.add('picked');const d=c.querySelector('details');if(d)d.open=true;c.scrollIntoView({behavior:'smooth',block:'center'});});
+/* kitchen.html#Recipe title opens that recipe (used by the front page) */
+function openLinked(){
+  let want='';try{want=decodeURIComponent(location.hash.slice(1))}catch(e){}
+  if(!want||!data.recipes.some(r=>r.title===want))return;
+  shelf='';draw();
+  const c=[...document.querySelectorAll('#recipes .recipe-card')].find(x=>x.querySelector('h3').textContent===want);
+  c.classList.add('picked');c.querySelector('details').open=true;c.scrollIntoView({block:'start'});
+}
+window.addEventListener('hashchange',openLinked);
 fetch('content/kitchen.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
   data={shelves:Array.isArray(d.shelves)?d.shelves:[],recipes:Array.isArray(d.recipes)?d.recipes:[]};
   $('shelves').innerHTML=data.shelves.map(s=>'<button class="category" type="button" aria-pressed="false" data-id="'+esc(s.id)+'"><span class="num">'+esc(s.num)+'</span><div><h3>'+esc(s.title)+'</h3><p>'+esc(s.text)+'</p><span class="count">'+(n=>n?n+(n>1?' recipes':' recipe'):'Coming soon')(data.recipes.filter(r=>r.shelf===s.id).length)+'</span></div><span class="arrow" aria-hidden="true">↗</span></button>').join('');
@@ -312,6 +322,7 @@ fetch('content/kitchen.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;retur
   if(data.recipes.some(r=>r.demo)){$('demoNote').hidden=false;$('demoNote').textContent=data.recipes.every(r=>r.demo)?'These recipes are samples for now. They will be swapped for real ones.':'Recipes marked Demo are samples for now. They will be swapped for real ones.';}
   if(d.note&&d.note.quote){$('note').hidden=false;$('noteText').textContent='“'+d.note.quote+'”';$('noteLabel').textContent=d.note.label||'';}
   draw();
+  openLinked();
 }).catch(()=>{$('recipes').innerHTML='<p class="empty">The recipes could not load just now.</p>'});
 }
 </script>
