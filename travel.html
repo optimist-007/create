@@ -212,7 +212,7 @@ function surprise(){
   let n=Math.floor(Math.random()*trips.length);if(trips.length>1&&n===last)n=(n+1)%trips.length;last=n;
   show(n,true);
 }
-fetch('content/travel.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+fetch('content/travel.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
   trips=d.trips||[];
   const stops=trips.reduce((a,t)=>a+stopsOf(t).length,0);
   const photos=trips.reduce((a,t)=>a+stopsOf(t).reduce((b,s)=>b+(s.photos||[]).length,0),0);

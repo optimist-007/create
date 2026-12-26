@@ -65,7 +65,7 @@ function draw(){
   window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',draw);
-fetch('content/travel.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{trips=d.trips||[];draw()}).catch(()=>{root.innerHTML=back+'<p class="empty">This trip could not open just now.</p>'});
+fetch('content/travel.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{trips=d.trips||[];draw()}).catch(()=>{root.innerHTML=back+'<p class="empty">This trip could not open just now.</p>'});
 }
 </script>
 </body>
