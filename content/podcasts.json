@@ -39,14 +39,15 @@
    "demo": false
   },
   {
-   "title": "Angela song",
+   "title": "Angela",
    "category": "Random",
    "topics": [
     "Anything goes",
-    "Light-hearted chats"
+    "Light-hearted chats",
+    "Curiosities"
    ],
    "audio": "assets/angela-song.m4a",
-   "description": "A short song clip: the first 48 seconds.",
+   "description": "A song for you which brings back memories from my childhood: the song from the app Talking Angela.",
    "demo": false
   }
  ]
