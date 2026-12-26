@@ -22,17 +22,13 @@
 .sign h1{font:400 clamp(40px,6.6vw,76px)/1.02 var(--title);margin:0}
 .sign p{color:var(--muted);margin:16px 0 0;max-width:46ch}
 .sign .go{display:inline-flex;align-items:center;min-height:44px;margin-top:20px;padding:0 20px;border-radius:999px;background:var(--red);color:#fff;text-decoration:none;font-weight:700}
-.projector{display:block;width:100%;max-width:540px;margin:0 auto;padding:0;border:0;background:none;cursor:pointer;color:inherit}
+.projector{display:block;width:100%;max-width:540px;margin:0 auto;padding:0;border:0;background:none;color:inherit}
 .projector svg{display:block;width:100%;height:auto}
-.projector:focus-visible{outline:3px solid var(--accent);outline-offset:6px;border-radius:18px}
 .projector .spin{transform-box:fill-box;transform-origin:center;animation:hpSpin 10s linear infinite}
 .projector .spin.fast{animation-duration:7s}
 .projector .beam{animation:hpBeam 3.5s ease-in-out infinite alternate}
 .projector .dust circle{animation:hpDust 7s linear infinite}
 .projector .dust circle:nth-child(2){animation-delay:-2s}.projector .dust circle:nth-child(3){animation-delay:-4s}.projector .dust circle:nth-child(4){animation-delay:-5s}.projector .dust circle:nth-child(5){animation-delay:-1s}
-.projector .pop,.projector .tkt{transition:transform .3s ease}
-.projector:hover .pop{transform:translateY(-8px)}
-.projector:hover .spin{animation-duration:3s}
 @keyframes hpSpin{to{transform:rotate(360deg)}}
 @keyframes hpBeam{from{opacity:.7}to{opacity:1}}
 @keyframes hpDust{0%{transform:translate(0,0);opacity:0}20%{opacity:.8}100%{transform:translate(40px,-70px);opacity:0}}
@@ -158,7 +154,7 @@ dialog::backdrop{background:transparent}
   <a class="go" href="#wall">Take a seat</a><button class="go alt" id="surprise" type="button">Surprise me</button>
   <span class="bulbs end" aria-hidden="true"></span>
  </div>
- <button class="projector" id="projector" type="button" aria-label="Pick a review for me">
+ <div class="projector" aria-hidden="true">
 <svg viewBox="0 0 560 470" aria-hidden="true">
 <defs>
  <linearGradient id="hpBeam" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#f2b84b" stop-opacity=".7"/><stop offset="1" stop-color="#f2b84b" stop-opacity=".06"/></linearGradient>
@@ -170,7 +166,7 @@ dialog::backdrop{background:transparent}
 <polygon class="beam" points="250,292 302,30 538,30 538,176 252,312" fill="url(#hpBeam)"/>
 <g class="dust" fill="#fff3dc"><circle cx="300" cy="230" r="2"/><circle cx="360" cy="180" r="1.6"/><circle cx="420" cy="140" r="2.2"/><circle cx="330" cy="150" r="1.4"/><circle cx="470" cy="110" r="1.8"/></g>
 <rect x="302" y="30" width="236" height="146" rx="4" fill="url(#hpScreen)"/>
-<text id="screenText" x="420" y="112" text-anchor="middle" font-family="Abril Fatface,Georgia,serif" font-size="19" fill="#2a1a22">Tap for a surprise</text>
+<text id="screenText" x="420" y="112" text-anchor="middle" font-family="Abril Fatface,Georgia,serif" font-size="19" fill="#2a1a22">Tonight&#8217;s show</text>
 <text x="420" y="150" text-anchor="middle" font-family="DM Sans,system-ui,sans-serif" font-size="12" font-weight="700" letter-spacing="3" fill="#8a3247">NOW SHOWING</text>
 <path d="M95 215C130 260 175 262 190 225" stroke="#5a4048" stroke-width="5" fill="none"/>
 <path d="M95 215Q80 270 120 282" stroke="#5a4048" stroke-width="5" fill="none"/><path d="M190 225Q210 262 190 282" stroke="#5a4048" stroke-width="5" fill="none"/>
@@ -188,7 +184,7 @@ dialog::backdrop{background:transparent}
 <g class="tkt" transform="rotate(-10 330 420)"><path d="M262 396h136v20a10 10 0 0 0 0 20v20H262v-20a10 10 0 0 0 0-20z" fill="#f2b84b"/>
  <path d="M300 400v52" stroke="#1b1016" stroke-width="1.5" stroke-dasharray="4 4"/>
  <text x="350" y="431" text-anchor="middle" font-family="DM Sans,system-ui,sans-serif" font-size="14" font-weight="700" letter-spacing="2" fill="#1b1016">ADMIT ONE</text></g>
-</svg></button>
+</svg></div>
 </div></section>
 
 <section class="lines" aria-label="Lines that stayed"><div class="wrap"><small>Lines that stayed</small><figure id="line"></figure><div class="flip"><button type="button" id="prev" aria-label="Previous line">‹</button><button type="button" id="next" aria-label="Next line">›</button></div></div></section>
@@ -260,7 +256,6 @@ function surprise(){
   if(t){t.textContent=all[i].title;t.setAttribute('font-size',all[i].title.length>18?'17':'24');}
   setTimeout(()=>open(i),700);
 }
-document.getElementById('projector').addEventListener('click',surprise);
 document.getElementById('surprise').addEventListener('click',surprise);
 dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('.close'))dlg.close()});
 document.querySelector('.chips').addEventListener('click',e=>{
