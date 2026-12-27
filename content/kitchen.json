@@ -664,9 +664,9 @@
    "cook": "10 min",
    "serves": "1 bowl",
    "level": "Super easy",
-   "art": "pasta",
-   "label": "MAGGI",
-   "summary": "Same old Maggi, made healthier 🍜 Crisp veggies, a pinch of pav bhaji masala (tastes yum!), then an egg swirled in, or golden tempeh if you skip the egg. More crunch, more protein, still ready in 15 minutes.",
+   "photo": "assets/maggi-photo.jpg",
+   "front_photo": "assets/front-maggi.jpg",
+   "summary": "Same old Maggi, made healthier 🍜 Crisp veggies, a pinch of pav bhaji masala (tastes yum!), then an egg swirled in, or golden tempeh if you skip the egg. More crunch, more protein, still ready in 15 minutes. I serve it with chana and moong sprouts.",
    "before": "Chop all the veggies before you switch on the gas, so nothing waits and they stay crunchy. If you're going the tempeh way, cook the tempeh first.",
    "tools": [
     "Kadhai or saucepan",
@@ -731,7 +731,7 @@
     "Add peas, sweetcorn, onion or cabbage, whatever veggies you have.",
     "Sambar masala or garam masala instead of pav bhaji masala."
    ],
-   "serve": "Eat it hot, straight from the pan. 🍜",
+   "serve": "I serve it with chana and moong sprouts on the side. Eat it hot, straight from the pan. 🍜",
    "storage": "Best eaten fresh. Maggi goes soggy if kept.",
    "nutrition": {
     "per": "per bowl, egg way (tempeh way is about the same, with a little more protein)",
