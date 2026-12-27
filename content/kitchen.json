@@ -128,7 +128,8 @@
    "shelf": "sweets",
    "time": "55 min",
    "video": "assets/besan-laddoo.mp4",
-   "poster": "assets/besan-laddoo.jpg", "front_photo": "assets/front-besan-laddoo.jpg",
+   "poster": "assets/besan-laddoo.jpg",
+   "front_photo": "assets/front-besan-laddoo.jpg",
    "summary": "Winter's BEST GIFT 🎁 Homemade besan laddoo, slow-roasted in ghee for 30 minutes of patience. Make a batch, keep some, gift some.",
    "ingredients": [
     "2 cups besan (gram flour)",
@@ -267,7 +268,8 @@
    "tip": "Fold the chowdi the moment it comes out of the oil. Once it cools it turns crisp and will crack instead of folding.",
    "storage": "Keep in an airtight box for up to a week.",
    "video": "assets/chowdi.mp4",
-   "poster": "assets/chowdi-poster.jpg", "front_photo": "assets/front-chowdi.jpg",
+   "poster": "assets/chowdi-poster.jpg",
+   "front_photo": "assets/front-chowdi.jpg",
    "before": "Get the filling ready before you start frying. Once the puris come out of the oil, you only have a few seconds to fold them.",
    "points": [
     "Use dry coconut (sukha khopra / copra), not fresh coconut. Fresh coconut has moisture and makes the chowdi soggy.",
@@ -489,7 +491,8 @@
    "serves": "6 to 8 slices",
    "level": "Easy, no oven",
    "video": "assets/strawberry-biscoff-cheesecake.mp4",
-   "poster": "assets/strawberry-biscoff-cheesecake.jpg", "front_photo": "assets/front-cheesecake.jpg",
+   "poster": "assets/strawberry-biscoff-cheesecake.jpg",
+   "front_photo": "assets/front-cheesecake.jpg",
    "summary": "No oven? No problem 🙌 A no-bake, heart-shaped cheesecake with a crunchy Biscoff base, a cream cheese filling and a jammy strawberry swirl. The perfect New Year party dessert 🎉",
    "tools": [
     "Small pan for the compote",
@@ -576,7 +579,8 @@
    "serves": "1 bowl",
    "level": "Super easy",
    "video": "assets/sprouts-tempeh-bowl.mp4",
-   "poster": "assets/sprouts-tempeh-bowl.jpg", "front_photo": "assets/front-sprouts-bowl.jpg",
+   "poster": "assets/sprouts-tempeh-bowl.jpg",
+   "front_photo": "assets/front-sprouts-bowl.jpg",
    "video_note": "Animated video made with AI. The recipe is mine 🤍",
    "summary": "High-protein breakfast, no protein powder 💪 Moong sprouts and golden tempeh tossed with dhania chutney. About 20 g of protein in one bowl, ready in 10 minutes.",
    "before": "Start the moong 1 to 2 days before: soak it the night before, then let it sprout. On the morning itself, it's just 10 minutes.",
@@ -650,6 +654,92 @@
     "carbs": 37,
     "fat": 17,
     "fibre": 9
+   }
+  },
+  {
+   "title": "Healthier Veggie Maggi (Egg or Tempeh)",
+   "shelf": "everyday",
+   "time": "15 min",
+   "prep": "5 min",
+   "cook": "10 min",
+   "serves": "1 bowl",
+   "level": "Super easy",
+   "art": "pasta",
+   "label": "MAGGI",
+   "summary": "Same old Maggi, made healthier 🍜 Crisp veggies, a pinch of pav bhaji masala (tastes yum!), then an egg swirled in, or golden tempeh if you skip the egg. More crunch, more protein, still ready in 15 minutes.",
+   "before": "Chop all the veggies before you switch on the gas, so nothing waits and they stay crunchy. If you're going the tempeh way, cook the tempeh first.",
+   "tools": [
+    "Kadhai or saucepan",
+    "Spatula",
+    "Chopping board and knife",
+    "A small pan for the tempeh (only if using tempeh)"
+   ],
+   "ingredients": [
+    "1 pack Maggi noodles (70 g) with its tastemaker",
+    "Veggies, finely chopped: ½ small carrot, 5 to 6 French beans, ¼ capsicum",
+    "1 tsp oil",
+    "½ tsp pav bhaji masala, or any masala you like",
+    "Water, as the Maggi pack says",
+    "Protein, pick one: 1 egg, OR ¼ cup tempeh cubes cooked in ½ tsp ghee"
+   ],
+   "method": [
+    {
+     "step": "Tempeh way only: heat ½ tsp ghee and fry the tempeh cubes till golden and crunchy. Keep aside.",
+     "time": "4 to 5 min"
+    },
+    {
+     "step": "Heat the oil and toss the carrot, beans and capsicum on high flame. Stop while they are still crisp. That's the crunch!",
+     "time": "2 to 3 min"
+    },
+    {
+     "step": "Add the pav bhaji masala and stir for a few seconds so it smells nice.",
+     "time": "30 sec"
+    },
+    {
+     "step": "Add the water, bring it to a boil, then add the noodles and tastemaker and cook Maggi the same old way.",
+     "time": "2 to 3 min"
+    },
+    {
+     "step": "Egg way: crack the egg in and swirl the spatula through the noodles till it sets in soft ribbons. Tempeh way: mix the golden tempeh in instead. Serve hot! 😋",
+     "time": "1 min"
+    }
+   ],
+   "tip": "Pav bhaji masala in Maggi is the secret. It tastes yum!",
+   "points": [
+    "Keep the veggies crisp. Overcooked veggies go soft and the crunch is gone.",
+    "Keep the water a little less than usual if you like your Maggi dry and masaledar.",
+    "Swirl the egg gently. Stirring too hard makes tiny bits instead of soft ribbons.",
+    "Tempeh is fermented soybean cake. Cooking it in ghee first is what gives it the better taste and crunch.",
+    "Pav bhaji masala already has a kick, so add any extra chilli only after tasting."
+   ],
+   "mistakes": [
+    [
+     "Maggi turned mushy",
+     "It cooked too long. Switch off as soon as the noodles are soft, they keep cooking in the heat."
+    ],
+    [
+     "Egg smells raw",
+     "Cook for another 30 seconds after swirling, till no runny egg is left."
+    ],
+    [
+     "Too dry",
+     "Add a splash of hot water and mix."
+    ]
+   ],
+   "swaps": [
+    "Paneer cubes instead of tempeh or egg.",
+    "Add peas, sweetcorn, onion or cabbage, whatever veggies you have.",
+    "Sambar masala or garam masala instead of pav bhaji masala."
+   ],
+   "serve": "Eat it hot, straight from the pan. 🍜",
+   "storage": "Best eaten fresh. Maggi goes soggy if kept.",
+   "nutrition": {
+    "per": "per bowl, egg way (tempeh way is about the same, with a little more protein)",
+    "kcal": 450,
+    "protein": 14,
+    "carbs": 50,
+    "fat": 22,
+    "fibre": 4
    }
   }
  ],
