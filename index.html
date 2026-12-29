@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Creative side</title>
-<meta name="claude:search" content="A personal culture site whose dark cinema-style home page gives a taste of each room: two trips, two recipes and two film or book reviews, with links to the full pages. Reviews open on a ticket-shaped card. It also shows favourite film lines, what is on repeat and a few things lately.">
+<meta name="claude:search" content="A personal culture site whose dark cinema-style home page gives a taste of each room: two trips, two recipes and two film or book reviews, with links to the full pages. Reviews open on a ticket-shaped card. It also shows favourite film lines.">
 <meta name="description" content="Notes on films, books and the stories that stay with me after the last scene or page, with travel postcards and recipes from my kitchen.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Creative side">
 <meta property="og:title" content="Creative side"><meta property="og:description" content="Films, books, travels, recipes and random thoughts: the things that stay with me.">
@@ -63,7 +63,7 @@
 .pick-row b{display:block;color:var(--ink);font:400 clamp(26px,2.6vw,34px)/1.15 var(--title);margin-bottom:4px}
 @media(max-width:760px){.picks{padding-block:8px 36px}.pick-row{grid-template-columns:minmax(0,1fr);gap:14px}.pick-row a{display:grid;grid-template-columns:42% minmax(0,1fr);align-items:center}.pick-row a{min-height:124px}.pick-row img{align-self:stretch;height:0;min-height:100%;aspect-ratio:auto}#latest a{width:100%;flex-direction:column;align-items:flex-start;gap:0}.pick-row span{padding:12px 16px;font-size:1.0625rem}
  .hero .wrap{gap:20px;padding-block:20px 24px}.sign{padding:22px 24px}.sign .go{margin:16px 4px 0 0;padding:0 14px}
- .head{margin-top:48px}.stubcard{padding:16px 22px}.lately{gap:12px}
+ .head{margin-top:48px}
  /* Phones show one trip and one review, to keep this page short */
  .trips a+a,#grid .card+.card{display:none}}
 
@@ -147,14 +147,6 @@ dialog::backdrop{background:transparent}
 .stub blockquote{margin:20px 0 0;padding:14px 18px;background:#2a1a22;color:#f6ece4;border-radius:10px;font:400 20px/1.3 var(--title)}
 .close{position:fixed;z-index:3;right:16px;top:16px;box-shadow:0 4px 14px rgba(0,0,0,.35);width:44px;height:44px;border-radius:50%;border:0;background:#2a1a22;color:#f6ece4;font-size:22px;cursor:pointer}
 
-/* Lately */
-.lately{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:24px}
-.stubcard{position:relative;padding:22px 24px;border-radius:14px;background:#24161e;border:1px solid var(--line)}
-.stubcard:before,.stubcard:after{content:"";position:absolute;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:var(--bg)}
-.stubcard:before{left:-12px}.stubcard:after{right:-12px}
-.stubcard small{color:var(--accent);font-weight:700}
-.stubcard p{margin:6px 0 0;font-size:18px}
-.stubcard a{color:var(--accent)}
 
 
 @media(max-width:760px){
@@ -259,11 +251,6 @@ dialog::backdrop{background:transparent}
   <div class="wall" id="grid"><p class="empty">Loading the reviews…</p></div>
  </section>
 
- <section>
-  <div class="head"><div><h2>A few things, lately</h2></div></div>
-  <div class="lately" id="lately"></div>
- </section>
-
 </div>
 </main>
 
@@ -338,9 +325,6 @@ fetch('content/reviews.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d
   document.getElementById('prev').onclick=()=>{li=(li-1+lines.length)%lines.length;showLine()};
   document.getElementById('next').onclick=()=>{li=(li+1)%lines.length;showLine()};
   if(lines.length<2)document.querySelector('.flip').hidden=true;
-  const notes=(d.lately||[]).map(l=>'<div class="stubcard"><small>'+esc(l.label)+'</small><p>'+esc(l.text)+'</p></div>');
-  (d.nowPlaying||[]).forEach(n=>notes.push('<div class="stubcard"><small>Obsessed with</small><p>'+esc(n.text)+(n.link&&/^https:\/\/www\.youtube\.com\//.test(n.link)?' <a href="'+esc(n.link)+'" target="_blank" rel="noopener noreferrer">Listen</a>':'')+'</p></div>'));
-  document.getElementById('lately').innerHTML=notes.join('');
 }).catch(()=>{grid.innerHTML='<p class="empty">The reviews could not load just now.</p>'});
 }
 </script>

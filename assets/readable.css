@@ -10,7 +10,7 @@
 /* Home and Reviews */
 .sign p,.about p,.stub p{font-size:var(--read)}
 .head p,.head a,.card p,.also .txt p,.lines figcaption{font-size:1.0625rem}
-.sign small,.lines small,.trips .greet small,.dishes .txt small,.stubcard small,.stub small,.latest small,.card .more,.chips button{font-size:var(--small)}
+.sign small,.lines small,.trips .greet small,.dishes .txt small,.stub small,.latest small,.card .more,.chips button{font-size:var(--small)}
 .latest h2,.latest a{font-size:1.0625rem}
 
 /* Travel and trips */
