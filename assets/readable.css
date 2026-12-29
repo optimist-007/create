@@ -1,0 +1,47 @@
+/* Reading sizes for every page, loaded last so it wins.
+   Reading text is about 18px (1.125rem) and nothing people need to read is under 14px (.875rem). */
+:root{--read:1.125rem;--small:1rem;--label:.9375rem}
+
+/* Every page */
+.rooms nav a{font-size:var(--small)}
+.foot,.foot nav a,footer .insta{font-size:var(--small)}
+.empty{font-size:var(--read)}
+
+/* Home and Reviews */
+.sign p,.about p,.stub p{font-size:var(--read)}
+.head p,.head a,.card p,.also .txt p,.lines figcaption{font-size:1.0625rem}
+.sign small,.lines small,.trips .greet small,.dishes .txt small,.stubcard small,.stub small,.latest small,.card .more,.chips button{font-size:var(--small)}
+.latest h2,.latest a{font-size:1.0625rem}
+
+/* Travel and trips */
+.board p,.sub,.letter .text p,.slip p,.fav p,.tag{font-size:var(--read)}
+.board small,.flap span,.route .name small,.route .stop,.pc .hint,.pc .greet small,.back .pm,.back small,.back .chips span,.back .acts2 a,.back .turn,.fav small,.fav em,.tag small,.souv figcaption,.slip small,.back-link{font-size:var(--small)}
+
+/* Podcast: its own sheet uses small capitals, so sizes are set firmly here */
+.podcast-intro p,.episode p,.modal-body p,.topic{font-size:var(--read)!important}
+.podcast-intro .eyebrow,.listen .eyebrow,.episodes .eyebrow,dialog .eyebrow,.episode .label,.episodes-head .label,.now small,.now span{font-size:var(--label)!important;letter-spacing:.06em!important}
+.refine,.modal-actions button,.episode .ext{font-size:var(--small)!important;letter-spacing:.02em!important;text-transform:none!important}
+.choice{font-size:1.25rem!important}
+
+/* Kitchen */
+.page .hero p,.section-heading p,.category p,.recipe-copy p,.recipe-copy details p,.recipe-copy details li,.recipe-copy .tick span,.recipe-copy .fixes dt,.recipe-copy .fixes dd,.recipe-copy .before b{font-size:var(--read)!important;line-height:1.55!important}
+.page .hero .eyebrow,.section-heading .eyebrow,.category .num,.category .count,.recipe-meta,.intro-strip,.note span,.page>footer{font-size:var(--label)!important;letter-spacing:.05em!important}
+.recipe-copy .step-time,.recipe-copy .hint,.recipe-copy .vnote,.demo-note,.facts dd,.nutri-head span{font-size:var(--small)!important;letter-spacing:0!important}
+.facts dt,.nutri li span,.nutri-head b{font-size:.875rem!important;letter-spacing:.03em!important}
+.nutri li b{font-size:var(--small)!important}
+.recipe-copy h4{font-size:1.0625rem!important;letter-spacing:.03em!important}
+.recipe-copy summary,.show-all{font-size:1.0625rem!important;letter-spacing:.02em!important;text-transform:none!important;min-height:48px}
+
+/* The Menu button: phones and small tablets */
+.menu-btn{display:none}
+@media(max-width:860px){
+ .rooms .wrap{gap:0 16px}
+ .menu-btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 18px;border:2px solid var(--accent);border-radius:999px;background:transparent;color:var(--ink);font:700 1.0625rem/1 var(--body);cursor:pointer}
+ .menu-btn i{display:block;width:20px;height:14px;border-block:2.5px solid currentColor;background:linear-gradient(currentColor,currentColor) center/100% 2.5px no-repeat}
+ .menu-btn[aria-expanded=true]{background:var(--accent);color:var(--on-accent)}
+ .rooms nav{display:none;flex:0 0 100%;flex-direction:column;gap:0;margin-top:10px;overflow:visible;max-height:calc(100dvh - 80px);overflow-y:auto}
+ .menu-btn[aria-expanded=true]+nav{display:flex}
+ .rooms nav a{flex:none;min-height:56px;padding:0 18px;border-radius:12px;font-size:1.25rem}
+ .rooms nav a+a{border-top:1px solid var(--line)}
+ .rooms nav a[aria-current],.rooms nav a[aria-current]+a{border-top-color:transparent}
+}

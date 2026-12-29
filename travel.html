@@ -107,11 +107,13 @@ h2{font:400 clamp(30px,4vw,44px)/1.05 var(--title);margin:0 0 6px}
 @media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.sky{order:-1}.route{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.pc .front,.pc .back{transition:none}.sky *{animation:none!important}.board small:before{animation:none}}
 </style>
+<link rel="stylesheet" href="assets/readable.css">
+<script src="assets/menu.js" defer></script>
 </head>
 <body>
 <header class="rooms"><div class="wrap">
  <a class="brand" href="index.html">Creative side</a>
- <nav aria-label="Rooms"><a href="index.html">Home</a><a href="reviews.html">Reviews</a><a href="travel.html" aria-current="page">Travel</a><a href="podcast.html">Podcast</a><a href="kitchen.html">Kitchen</a><a href="thoughts.html">Thoughts</a></nav>
+ <button class="menu-btn" type="button" aria-expanded="false" aria-controls="rooms-nav"><i aria-hidden="true"></i><span>Menu</span></button><nav id="rooms-nav" aria-label="Rooms"><a href="index.html">Home</a><a href="reviews.html">Reviews</a><a href="travel.html" aria-current="page">Travel</a><a href="podcast.html">Podcast</a><a href="kitchen.html">Kitchen</a><a href="thoughts.html">Thoughts</a></nav>
 </div></header>
 
 <main class="wrap">
@@ -121,7 +123,7 @@ h2{font:400 clamp(30px,4vw,44px)/1.05 var(--title);margin:0 0 6px}
   <h1>Travel diaries</h1>
   <p>Postcards from the places I have been. Turn one over to read it.</p>
   <div class="flaps" id="flaps" aria-live="polite"></div>
-  <div class="acts"><a class="go" href="#cards">See the postcards</a><button class="go alt" type="button" id="surprise">Take me somewhere</button></div>
+  <div class="acts"><a class="go" href="#cards">See the postcards</a><button class="go alt" type="button" id="surprise">Pick a trip for me</button></div>
  </div>
  <button class="sky" type="button" id="sky" aria-label="Take me to a random trip">
   <svg viewBox="0 0 600 420" aria-hidden="true">
