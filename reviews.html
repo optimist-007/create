@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reviews | Creative side</title>
+<meta name="claude:search" content="The reviews page of a personal culture site: film and book reviews on simple drawn covers. Visitors filter movies or books and open a review on a ticket-shaped card.">
+<meta name="description" content="Film and book reviews: the stories that stay with me after the last scene or page.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css">
+<style>
+:root{color-scheme:dark;--bg:#140d12;--bar:#140d12;--ink:#f6ece4;--muted:#bda9a6;--line:rgba(246,236,228,.14);--soft:rgba(246,236,228,.08);--accent:#f2b84b;--on-accent:#1b1016;--red:#e2455a;--title:"Abril Fatface",Georgia,serif;--body:"DM Sans",system-ui,sans-serif;--brand-font:400 22px/1 var(--title)}
+
+/* Covers: each one drawn by the page (assets/covers.js), no outside images */
+.cov{position:relative;display:flex;flex-direction:column;gap:8px;aspect-ratio:2/3;padding:16px 16px 18px;background:var(--c);background:linear-gradient(165deg,color-mix(in srgb,var(--c),#fff 14%),var(--c) 55%,color-mix(in srgb,var(--c),#000 22%));color:var(--t);overflow:hidden;font-size:22px;text-align:left}
+.cov:before{content:"";position:absolute;inset:0;background:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1.3px) 0 0/5px 5px;pointer-events:none}
+.cov:after{content:"";position:absolute;inset:8px;border:1.5px solid currentColor;opacity:.35;border-radius:4px;pointer-events:none}
+.cov small{position:relative;display:flex;align-items:center;gap:8px;font:700 10.5px/1 var(--body);letter-spacing:.16em;text-transform:uppercase}
+.cov small:after{content:"";flex:1;height:1.5px;background:currentColor;opacity:.45}
+.cov .art{position:relative;flex:1;min-height:0;display:grid;place-items:center;background:radial-gradient(circle,color-mix(in srgb,var(--a),transparent 72%) 0 46%,transparent 47%)}
+.cov .art svg{width:auto;height:100%;max-width:100%;max-height:100%;filter:drop-shadow(0 6px 0 rgba(0,0,0,.18))}
+.cov b{position:relative;font:400 1em/1.05 var(--title);overflow-wrap:break-word;hyphens:auto}
+.cov em{position:relative;font:italic 600 11px/1 var(--body);letter-spacing:.06em;color:var(--a)}
+.cov.book{box-shadow:inset 8px 0 0 rgba(0,0,0,.2)}
+.t0{--c:#c8324a;--t:#fff1e3;--a:#f2b84b}.t1{--c:#f2b84b;--t:#2a1a22;--a:#c8324a}.t2{--c:#1f6f6a;--t:#f3efe0;--a:#ff8a7a}
+.t3{--c:#5a2e58;--t:#ffe7d1;--a:#f2a65a}.t4{--c:#24396e;--t:#f1ecdf;--a:#f2b84b}.t5{--c:#e0703a;--t:#22161c;--a:#fff1e3}
+
+/* The wall */
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin:40px 0 24px}
+h1{font:400 clamp(32px,4.6vw,52px)/1.05 var(--title);margin:0}
+.head p{margin:8px 0 0;color:var(--muted)}
+.chips{display:flex;gap:8px}
+.chips button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 15px var(--body);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:22px}
+.card{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:104px minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:18px;row-gap:8px;align-items:start;padding:16px;border-radius:14px;background:#1e141a;border:1px solid var(--line)}
+.card:focus-visible{outline:3px solid var(--accent);outline-offset:6px;border-radius:12px}
+.card .pic{grid-row:1/span 3;position:relative;display:block;border-radius:8px;overflow:hidden;isolation:isolate;box-shadow:0 18px 40px rgba(0,0,0,.45);transition:transform .25s}
+.card:hover .pic{transform:translateY(-6px)}
+.card h3{margin:0;font:400 22px/1.15 var(--title)}
+.card .more{align-self:end}
+.thumb .cov{font-size:13px;padding:8px 8px 10px;gap:4px}
+.thumb .cov small,.thumb .cov b,.thumb .cov em{display:none}
+.thumb .cov:after{inset:5px}
+.card p{margin:0;color:var(--muted);font-size:15px;line-height:1.55}
+.card .more{color:var(--accent);font-size:14px;font-weight:700}
+
+/* Ticket dialog */
+dialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:28px 12px;border:0;box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;background:rgba(8,5,7,.86);color:var(--ink)}
+dialog::backdrop{background:transparent}
+.ticket{position:relative;margin:0 auto;width:min(760px,100%);background:#f6ece4;color:#2a1a22;border-radius:16px}
+.stub{padding:28px 32px 34px}
+.stub .head{display:grid;grid-template-columns:96px minmax(0,1fr);gap:18px;align-items:center;padding:0 48px 18px 0;margin-bottom:18px;border-bottom:3px dashed #c9b6ae}
+.stub .head .pic{display:block;border-radius:8px;overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.stub small{color:#8a3247;font-weight:700}
+.stub h3{font:400 clamp(26px,4vw,40px)/1.05 var(--title);margin:4px 0 0}
+.stub p{margin:0 0 1em;font-size:17px;line-height:1.65}
+.stub blockquote{margin:20px 0 0;padding:14px 18px;background:#2a1a22;color:#f6ece4;border-radius:10px;font:400 20px/1.3 var(--title)}
+.close{position:fixed;z-index:3;right:16px;top:16px;box-shadow:0 4px 14px rgba(0,0,0,.35);width:44px;height:44px;border-radius:50%;border:0;background:#2a1a22;color:#f6ece4;font-size:22px;cursor:pointer}
+
+@media(max-width:760px){
+ dialog{padding:12px 8px}
+ .stub{padding:20px 18px 26px}
+ .stub .head{grid-template-columns:72px minmax(0,1fr);gap:14px}
+ .card{grid-template-columns:84px minmax(0,1fr);padding:14px;column-gap:14px}
+}
+</style>
+<script src="assets/covers.js"></script>
+<script src="assets/lively.js" defer></script>
+</head>
+<body>
+<header class="rooms"><div class="wrap">
+ <a class="brand" href="index.html">Creative side</a>
+ <nav aria-label="Rooms"><a href="index.html">Home</a><a href="reviews.html" aria-current="page">Reviews</a><a href="travel.html">Travel</a><a href="podcast.html">Podcast</a><a href="kitchen.html">Kitchen</a></nav>
+</div></header>
+
+<main>
+<div class="wrap">
+ <section id="wall-section">
+  <div class="head">
+   <div><h1 id="wall">Reviews</h1><p>Films and books that stayed with me. Tap a poster to read the review.</p></div>
+   <div class="chips" role="group" aria-label="Show">
+    <button type="button" data-f="all" aria-pressed="true">All</button>
+    <button type="button" data-f="Movie" aria-pressed="false">Movies</button>
+    <button type="button" data-f="Book" aria-pressed="false">Books</button>
+   </div>
+  </div>
+  <div class="wall" id="grid"><p class="empty">Loading the reviews…</p></div>
+ </section>
+
+
+</div>
+</main>
+
+<dialog id="dlg" aria-label="Review"><div class="ticket" id="ticket"></div></dialog>
+
+<footer class="foot"><div class="wrap">
+ <span>Made for things that linger.</span>
+ <nav aria-label="Rooms"><a href="index.html">Home</a><a href="reviews.html">Reviews</a><a href="travel.html">Travel</a><a href="podcast.html">Podcast</a><a href="kitchen.html">Kitchen</a></nav>
+</div></footer>
+
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const paras=s=>String(s||'').split(/\n\s*\n/).map(p=>'<p>'+esc(p.trim())+'</p>').join('');
+const grid=document.getElementById('grid'),dlg=document.getElementById('dlg'),ticket=document.getElementById('ticket');
+let all=[],filter='all';
+function cover(r,i){return window.coverHTML(r,i,esc);}
+
+function draw(){
+  const list=all.map((r,i)=>[r,i]).filter(([r])=>filter==='all'||r.type===filter);
+  grid.innerHTML=list.length?list.map(([r,i])=>
+   '<button class="card" type="button" data-i="'+i+'"><span class="pic thumb">'+cover(r,i)+'</span><h3>'+esc(r.title)+'</h3><p>'+esc(r.excerpt||r.review)+'</p><span class="more">Read the full review →</span></button>').join('')
+   :'<p class="empty">Nothing here yet.</p>';
+}
+function open(i){
+  const r=all[i];
+  ticket.innerHTML='<button class="close" type="button" aria-label="Close">×</button><div class="stub"><div class="head"><span class="pic thumb">'+cover(r,i)+'</span><div><small>'+esc(r.type)+' · '+esc(r.year)+'</small><h3>'+esc(r.title)+'</h3></div></div>'+paras(r.review)+(r.quote?'<blockquote>“'+esc(r.quote.replace(/^"|"$/g,''))+'”</blockquote>':'')+'</div>';
+  dlg.showModal();
+  dlg.scrollTop=0;
+}
+grid.addEventListener('click',e=>{const b=e.target.closest('.card');if(b)open(+b.dataset.i)});
+dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('.close'))dlg.close()});
+document.querySelector('.chips').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;filter=b.dataset.f;
+  document.querySelectorAll('.chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw();
+});
+
+fetch('content/reviews.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+  all=d.reviews||[];draw();
+}).catch(()=>{grid.innerHTML='<p class="empty">The reviews could not load just now.</p>'});
+}
+</script>
+</body>
+</html>

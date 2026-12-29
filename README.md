@@ -1,6 +1,6 @@
 # Creative side
 
-Rooms: Reviews (index.html), Travel (travel.html, with each trip on trip.html), Podcast (podcast.html) and Kitchen (kitchen.html). The Gallery (gallery.html) is hidden for now: its file is kept, but no menu links to it. To bring it back, add <a href="gallery.html">Gallery</a> to the menus again and remove the "noindex" line at the top of gallery.html.
+Rooms: Home (index.html), Reviews (reviews.html, only the reviews), Travel (travel.html, with each trip on trip.html), Podcast (podcast.html) and Kitchen (kitchen.html). The Gallery (gallery.html) is hidden for now: its file is kept, but no menu links to it. To bring it back, add <a href="gallery.html">Gallery</a> to the menus again and remove the "noindex" line at the top of gallery.html.
 
 The front page also shows the two newest trips and the four newest recipes that have a front_photo.
 The words live in content/*.json and the pictures in assets/.
