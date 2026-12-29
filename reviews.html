@@ -133,8 +133,12 @@ document.querySelector('.chips').addEventListener('click',e=>{
   document.querySelectorAll('.chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw();
 });
 
-fetch('content/reviews.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
-  all=d.reviews||[];draw();
+fetch('content/reviews.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+  /* newest first: reviews with an "added" date lead, latest on top; the rest keep their order */
+  all=(d.reviews||[]).map((r,k)=>[r,k]).sort((a,b)=>(b[0].added||'').localeCompare(a[0].added||'')||(a[0].added?b[1]-a[1]:a[1]-b[1])).map(x=>x[0]);draw();
+  /* reviews.html#Title opens that review */
+  const openLinked=()=>{let w='';try{w=decodeURIComponent(location.hash.slice(1))}catch(e){}const i=all.findIndex(r=>r.title===w);if(i>=0)open(i)};
+  openLinked();window.addEventListener('hashchange',openLinked);
 }).catch(()=>{grid.innerHTML='<p class="empty">The reviews could not load just now.</p>'});
 }
 </script>
