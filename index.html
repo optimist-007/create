@@ -6,6 +6,10 @@
 <title>Creative side</title>
 <meta name="claude:search" content="A personal culture site whose dark cinema-style home page gives a taste of each room: two trips, two recipes and two film or book reviews, with links to the full pages. Reviews open on a ticket-shaped card. It also shows favourite film lines, what is on repeat and a few things lately.">
 <meta name="description" content="Notes on films, books and the stories that stay with me after the last scene or page, with travel postcards and recipes from my kitchen.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Creative side">
+<meta property="og:title" content="Creative side"><meta property="og:description" content="Films, books, travels, recipes and random thoughts: the things that stay with me.">
+<meta property="og:url" content="https://optimist-007.github.io/create/"><meta property="og:image" content="https://optimist-007.github.io/create/assets/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/base.css">
@@ -59,6 +63,14 @@
 .flip button{width:44px;height:44px;border-radius:50%;border:2px solid var(--on-accent);background:transparent;color:var(--on-accent);font-size:24px;cursor:pointer}
 .flip button:hover{background:var(--on-accent);color:var(--accent)}
 @media(max-width:620px){.lines .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* Latest: the two newest things on the site, whatever they are */
+.latest{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:36px}
+.latest h2{font:700 16px/1.3 var(--body);color:var(--accent)}
+.latest a{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:8px 18px;border:1px solid var(--line);border-radius:22px;background:#1e141a;text-decoration:none;line-height:1.35}
+.latest a:hover{border-color:var(--accent)}
+.latest small{flex:none;color:var(--muted);font-size:14px;white-space:nowrap}
+.latest+.also .head{margin-top:44px}
 
 /* Also showing: the travel stories and recipes, on the front page */
 .also .head a{color:var(--accent);font-weight:700;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
@@ -137,7 +149,7 @@ dialog::backdrop{background:transparent}
 <body>
 <header class="rooms"><div class="wrap">
  <a class="brand" href="index.html">Creative side</a>
- <nav aria-label="Rooms"><a href="index.html" aria-current="page">Home</a><a href="reviews.html">Reviews</a><a href="travel.html">Travel</a><a href="podcast.html">Podcast</a><a href="kitchen.html">Kitchen</a></nav>
+ <nav aria-label="Rooms"><a href="index.html" aria-current="page">Home</a><a href="reviews.html">Reviews</a><a href="travel.html">Travel</a><a href="podcast.html">Podcast</a><a href="kitchen.html">Kitchen</a><a href="thoughts.html">Thoughts</a></nav>
 </div></header>
 
 <main>
@@ -186,6 +198,7 @@ dialog::backdrop{background:transparent}
 <section class="lines" aria-label="Lines that stayed"><div class="wrap"><small>Lines that stayed</small><figure id="line"></figure><div class="flip"><button type="button" id="prev" aria-label="Previous line">‹</button><button type="button" id="next" aria-label="Next line">›</button></div></div></section>
 
 <div class="wrap">
+ <section class="latest" id="latest" aria-labelledby="latest-h" hidden><h2 id="latest-h">Latest</h2></section>
  <section class="also" id="trips-section">
   <div class="head"><div><h2>Postcards from my trips</h2><p>The places I have been, and what they left with me.</p></div><a href="travel.html">All travel stories →</a></div>
   <div class="trips" id="trips"></div>
@@ -214,8 +227,8 @@ dialog::backdrop{background:transparent}
 <dialog id="dlg" aria-label="Review"><div class="ticket" id="ticket"></div></dialog>
 
 <footer class="foot"><div class="wrap">
- <span>Made for things that linger.</span>
- <nav aria-label="Rooms"><a href="index.html">Home</a><a href="reviews.html">Reviews</a><a href="travel.html">Travel</a><a href="podcast.html">Podcast</a><a href="kitchen.html">Kitchen</a></nav>
+ <span>Made for things that linger.</span><a class="insta" href="https://www.instagram.com/konkan_chilli/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6" fill="currentColor"/></svg>@konkan_chilli on Instagram</a>
+ <nav aria-label="Rooms"><a href="index.html">Home</a><a href="reviews.html">Reviews</a><a href="travel.html">Travel</a><a href="podcast.html">Podcast</a><a href="kitchen.html">Kitchen</a><a href="thoughts.html">Thoughts</a></nav>
 </div></footer>
 
 <script>
@@ -258,6 +271,21 @@ load('content/travel.json').then(d=>fill('trips',(d.trips||[]).slice(-SHOW).reve
   '<a href="trip.html#'+esc(t.slug)+'"><span class="shot"><img src="'+esc(t.cover)+'" alt=""><span class="greet"><small>Greetings from</small><b>'+esc(t.greeting||(t.stops||[]).map(s=>s.place).filter(Boolean).join(' · ')||t.title)+'</b></span></span><span class="txt"><h3>'+esc(t.title)+'</h3><p>'+esc(t.summary)+'</p></span></a>').join(''))).catch(()=>fill('trips',''));
 load('content/kitchen.json').then(d=>fill('dishes',(d.recipes||[]).filter(r=>r.front_photo&&!r.demo).slice(-SHOW).reverse().map(r=>
   '<a href="kitchen.html#'+esc(encodeURIComponent(r.title))+'"><img src="'+esc(r.front_photo)+'" alt="" loading="lazy"><span class="txt"><small>'+esc(r.time)+'</small><h3>'+esc(r.title)+'</h3></span></a>').join(''))).catch(()=>fill('dishes',''));
+
+/* Latest: reads the "added" date of every entry and shows the two newest, one of each kind */
+const KINDS=[['reviews','reviews','Review',r=>r.title,()=>'reviews.html'],['travel','trips','Trip',t=>t.title,t=>'trip.html#'+t.slug],
+  ['kitchen','recipes','Recipe',r=>r.title,r=>'kitchen.html#'+encodeURIComponent(r.title)],['podcasts','episodes','Podcast',e=>e.title,()=>'podcast.html'],['thoughts','thoughts','Thought',t=>t.text,()=>'thoughts.html']];
+Promise.all(KINDS.map(([file,key,kind,name,href])=>load('content/'+file+'.json').then(d=>{
+  const x=(d[key]||[]).filter(e=>e.added&&!e.demo).reduce((a,e)=>!a||e.added>=a.added?e:a,null);
+  return x&&{kind,name:name(x),href:href(x),added:x.added};
+}).catch(()=>null))).then(found=>{
+  const top=found.filter(Boolean).sort((a,b)=>b.added.localeCompare(a.added)).slice(0,2);
+  if(!top.length)return;
+  const day=s=>new Date(s+'T00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+  const box=document.getElementById('latest');
+  box.insertAdjacentHTML('beforeend',top.map(x=>'<a href="'+esc(x.href)+'"><small>'+x.kind+' · '+esc(day(x.added))+'</small>'+esc(x.name)+'</a>').join(''));
+  box.hidden=false;
+});
 
 fetch('content/reviews.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
   all=d.reviews||[];draw();

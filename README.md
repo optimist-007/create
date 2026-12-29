@@ -1,8 +1,10 @@
 # Creative side
 
-Rooms: Home (index.html), Reviews (reviews.html, only the reviews), Travel (travel.html, with each trip on trip.html), Podcast (podcast.html) and Kitchen (kitchen.html). The Gallery (gallery.html) is hidden for now: its file is kept, but no menu links to it. To bring it back, add <a href="gallery.html">Gallery</a> to the menus again and remove the "noindex" line at the top of gallery.html.
+Rooms: Home (index.html), Reviews (reviews.html, only the reviews), Travel (travel.html, with each trip on trip.html), Podcast (podcast.html), Kitchen (kitchen.html) and Thoughts (thoughts.html, the short lines from the reels). The Gallery (gallery.html) is hidden for now: its file is kept, but no menu links to it. To bring it back, add <a href="gallery.html">Gallery</a> to the menus again and remove the "noindex" line at the top of gallery.html.
 
-The front page is a taster: it shows only the two newest trips, the two newest recipes that have a front_photo and the two newest reviews, each with a link to its own page for the rest. To change how many, edit SHOW in index.html.
+The front page is a taster: it shows only the two newest trips, the two newest recipes that have a front_photo and the two newest reviews, each with a link to its own page for the rest. To change how many, edit SHOW in index.html. Its small "Latest" spot shows the two newest things by their "added" date, so give every new review, trip, recipe, episode and thought one: "added": "2026-12-29".
+
+Links shared in chats show assets/share.jpg (share-travel.jpg and share-kitchen.jpg for those pages), set by the og: lines at the top of each page.
 The words live in content/*.json and the pictures in assets/.
 
 ## Adding a trip
@@ -30,6 +32,9 @@ Add one more entry to the "trips" list in content/travel.json:
 
 ## Adding a review
 Add an entry to content/reviews.json with type ("Movie" or "Book"), title, year, excerpt and review (quote is optional). No picture is needed: the page draws a matching cover for it, so no film posters or book covers are used.
+
+## Adding a thought
+Add { "text": "The line.", "added": "2026-12-29" } to the end of the list in content/thoughts.json.
 
 ## Podcast corner and Kitchen stories
 - Podcast: edit content/podcasts.json. Each episode has title, category (Daily life, Motivation or Random), topics, description, show (optional), kind ("song" shows an audio file as a singing card; delete the entry to take it away), length (optional), and one of spotify (a Spotify episode link), youtube (a YouTube link) or audio (a file in assets/). Set demo to false for real episodes. The moods list sets the topics people can pick.
