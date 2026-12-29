@@ -37,6 +37,8 @@ Add an entry to content/reviews.json with type ("Movie" or "Book"), title, year,
 ## Adding a thought
 Add { "text": "The line.", "added": "2026-12-29" } to the end of the list in content/thoughts.json.
 
+"lately" and "nowPlaying" in content/reviews.json hold the notes from the front page's old "A few things, lately" section. They are kept, but no page shows them now.
+
 ## Podcast corner and Kitchen stories
 - Podcast: edit content/podcasts.json. Each episode has title, category (Daily life, Motivation or Random), topics, description, show (optional), kind ("song" shows an audio file as a singing card; delete the entry to take it away), length (optional), and one of spotify (a Spotify episode link), youtube (a YouTube link) or audio (a file in assets/). Set demo to false for real episodes. The moods list sets the topics people can pick.
 - Kitchen: edit content/kitchen.json. Each recipe has title, shelf (sweets, snacks, everyday, baking or experiments), time (total), summary, ingredients, method, and an optional tip. Optional extras: prep, cook, rest, serves, level, before (a "before you start" note), tools, points (points to remember), mistakes (pairs of [problem, fix]), swaps, serve, storage, nutrition ({per, kcal, protein, carbs, fat, fibre}, shown as an estimate) and video_note. A method step can be plain text or {"step": "...", "time": "5 min"}. Use art (pasta, cake, pancake or soup) for a drawn picture, photo with a file in assets/ for your own photo, front_photo with a wide picture (4:3) in assets/ to show the recipe on the front page, or video with an .mp4 in assets/ (plus an optional poster image) to show the recipe video. Set demo to false for real recipes.
