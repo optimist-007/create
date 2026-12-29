@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Random thoughts · Creative side</title>
+<meta name="claude:search" content="The random thoughts page of a personal culture site: short lines on life, love and self-worth, each on a card like the title cards of a silent film. A button shows another thought on the big screen.">
+<meta name="description" content="Random thoughts: short lines on life, love and everything in between.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Creative side">
+<meta property="og:title" content="Random thoughts · Creative side"><meta property="og:description" content="Random thoughts: short lines on life, love and everything in between.">
+<meta property="og:url" content="https://optimist-007.github.io/create/thoughts.html"><meta property="og:image" content="https://optimist-007.github.io/create/assets/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css">
+<style>
+:root{color-scheme:dark;--bg:#140d12;--bar:#140d12;--ink:#f6ece4;--muted:#bda9a6;--line:rgba(246,236,228,.14);--soft:rgba(246,236,228,.08);--accent:#f2b84b;--on-accent:#1b1016;--red:#e2455a;--title:"Abril Fatface",Georgia,serif;--body:"DM Sans",system-ui,sans-serif;--brand-font:400 22px/1 var(--title)}
+
+/* Each thought is a title card, like the ones between scenes in a silent film */
+.screen{display:grid;place-items:center;align-content:center;gap:22px;min-height:clamp(320px,46vw,460px);margin-top:32px;padding:48px clamp(24px,7vw,90px);text-align:center;border:2px solid var(--accent);border-radius:18px;background:radial-gradient(ellipse at 50% 30%,#3a1626 0,#1d1219 70%);box-shadow:0 0 40px rgba(242,184,75,.12)}
+.screen h1{margin:0;color:var(--accent);font:700 16px/1.3 var(--body)}
+.screen p{display:grid;place-items:center;min-height:3.45em;margin:0;max-width:22ch;font:400 clamp(28px,4.8vw,54px)/1.15 var(--title);text-wrap:balance}
+.screen button{min-height:44px;padding:0 20px;border:0;border-radius:999px;background:var(--red);color:#fff;font:700 16px var(--body);cursor:pointer}
+h2{font:400 clamp(32px,4.6vw,52px)/1.05 var(--title);margin:64px 0 24px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:22px;margin:0;padding:0;list-style:none}
+.piece{position:relative;display:grid;place-items:center;min-height:230px;padding:36px 32px;border-radius:14px;background:var(--c);color:var(--t);text-align:center;font:400 23px/1.28 var(--title);text-wrap:balance}
+.piece:after{content:"";position:absolute;inset:12px;border:1.5px solid currentColor;border-radius:6px;opacity:.4;pointer-events:none}
+.t0{--c:#c8324a;--t:#fff1e3}.t1{--c:#f2b84b;--t:#2a1a22}.t2{--c:#1f6f6a;--t:#f3efe0}.t3{--c:#5a2e58;--t:#ffe7d1}.t4{--c:#24396e;--t:#f1ecdf}
+</style>
+<script src="assets/lively.js" defer></script>
+</head>
+<body>
+<header class="rooms"><div class="wrap">
+ <a class="brand" href="index.html">Creative side</a>
+ <nav aria-label="Rooms"><a href="index.html">Home</a><a href="reviews.html">Reviews</a><a href="travel.html">Travel</a><a href="podcast.html">Podcast</a><a href="kitchen.html">Kitchen</a><a href="thoughts.html" aria-current="page">Thoughts</a></nav>
+</div></header>
+
+<main class="wrap">
+ <section class="screen"><h1>Random thoughts</h1><p id="big" aria-live="polite"></p><button type="button" id="another">Another thought</button></section>
+ <h2>All of them</h2>
+ <ul class="cards" id="cards"><li class="empty">Loading the thoughts…</li></ul>
+</main>
+
+<footer class="foot"><div class="wrap">
+ <span>Made for things that linger.</span><a class="insta" href="https://www.instagram.com/konkan_chilli/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6" fill="currentColor"/></svg>@konkan_chilli on Instagram</a>
+ <nav aria-label="Rooms"><a href="index.html">Home</a><a href="reviews.html">Reviews</a><a href="travel.html">Travel</a><a href="podcast.html">Podcast</a><a href="kitchen.html">Kitchen</a><a href="thoughts.html">Thoughts</a></nav>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+let list=[],now=0;
+const show=n=>{now=n;$('big').textContent=list[n].text};
+$('another').addEventListener('click',()=>{
+  if(list.length<2)return;
+  show((now+1+Math.floor(Math.random()*(list.length-1)))%list.length);
+});
+fetch('content/thoughts.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+  list=(d.thoughts||[]).slice().reverse(); /* newest are last in the file, first on the page */
+  if(!list.length)throw 0;
+  show(0);
+  $('cards').replaceChildren(...list.map((t,i)=>{const li=document.createElement('li');li.className='piece t'+(i%5);li.textContent=t.text;return li}));
+}).catch(()=>{$('another').hidden=true;$('cards').innerHTML='<li class="empty">The thoughts could not load just now.</li>'});
+}
+</script>
+</body>
+</html>
