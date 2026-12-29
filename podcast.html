@@ -197,11 +197,13 @@ dialog .eyebrow{color:#8a3247!important}
 @keyframes pAir{from{opacity:.4}to{opacity:1}}
 </style>
 <script src="assets/lively.js" defer></script>
+<link rel="stylesheet" href="assets/readable.css">
+<script src="assets/menu.js" defer></script>
 </head>
 <body>
 <header class="rooms"><div class="wrap">
  <a class="brand" href="index.html">Creative side</a>
- <nav aria-label="Rooms"><a href="index.html">Home</a><a href="reviews.html">Reviews</a><a href="travel.html">Travel</a><a href="podcast.html" aria-current="page">Podcast</a><a href="kitchen.html">Kitchen</a><a href="thoughts.html">Thoughts</a></nav>
+ <button class="menu-btn" type="button" aria-expanded="false" aria-controls="rooms-nav"><i aria-hidden="true"></i><span>Menu</span></button><nav id="rooms-nav" aria-label="Rooms"><a href="index.html">Home</a><a href="reviews.html">Reviews</a><a href="travel.html">Travel</a><a href="podcast.html" aria-current="page">Podcast</a><a href="kitchen.html">Kitchen</a><a href="thoughts.html">Thoughts</a></nav>
 </div></header>
 <main class="page">
 
@@ -292,7 +294,7 @@ dialog .eyebrow{color:#8a3247!important}
 </section>
 <header class="podcast-intro"><div class="eyebrow">03 / Conversations · stories · voices</div><h1>Podcast Corner</h1><p>Pull up a chair. Choose a mood, find a conversation, and stay for a while.</p></header>
 <section class="listen"><div class="eyebrow">Settle in and choose</div><h2>What do you want to listen to?</h2><div class="choices"><button class="choice" data-category="Daily life">Daily life</button><button class="choice" data-category="Motivation">Motivation</button><button class="choice" data-category="Random">Random</button></div></section>
-<section class="episodes"><div class="episodes-head"><div><div class="eyebrow">From the sofa</div><h2 id="episodeTitle">The listening shelf</h2></div><span class="label" id="episodeCount">ALL EPISODES</span></div><button class="refine" id="refine" type="button">Narrow by topic</button><div id="episodeGrid"><div class="empty">Your conversations will appear here.</div></div></section>
+<section class="episodes"><div class="episodes-head"><div><div class="eyebrow">From the sofa</div><h2 id="episodeTitle">The listening shelf</h2></div><span class="label" id="episodeCount">ALL EPISODES</span></div><button class="refine" id="refine" type="button">Choose topics</button><div id="episodeGrid"><div class="empty">Your conversations will appear here.</div></div></section>
 <dialog id="topicDialog"><div class="modal-head"><div><div class="eyebrow">Choose your listening mood</div><h3 id="modalTitle">Daily life</h3></div><button class="close" type="button" aria-label="Close">×</button></div><div class="modal-body"><p id="modalPrompt">Choose one or more topics to narrow the episode list.</p><div class="topic-list" id="topicList"></div></div><div class="modal-actions"><button class="cancel" type="button">Cancel</button><button id="applyTopics" type="button">Show episodes</button></div></dialog>
 <footer><a href="index.html">Back to home</a><span>Make yourself comfortable.</span><a class="insta" href="https://www.instagram.com/konkan_chilli/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6" fill="currentColor"/></svg>@konkan_chilli on Instagram</a></footer></main>
 <script>
@@ -324,8 +326,7 @@ function selectCategory(category){
  $("episodeCount").textContent=episodesLoaded?"LOADING":"PLEASE WAIT";
  if(!episodesLoaded){$("episodeGrid").innerHTML='<div class="empty">Loading your episodes…</div>';document.querySelector(".episodes").scrollIntoView({behavior:"smooth",block:"start"});return}
  const list=episodes.filter(x=>String(x.category||"").trim().toLocaleLowerCase()===category.trim().toLocaleLowerCase());
- render(list.length?list:episodes.filter(x=>String(x.category||"").trim()),category+" episodes");
- $("episodeCount").textContent=list.length+(list.length===1?" EPISODE":" EPISODES");
+ render(list.length?list:episodes.filter(x=>String(x.category||"").trim()),list.length?category+" episodes":"No "+category+" episodes yet. Here is everything:");
  document.querySelector(".episodes").scrollIntoView({behavior:"smooth",block:"start"});
 }
 document.querySelectorAll(".choice").forEach(b=>b.addEventListener("click",()=>{selectCategory(b.dataset.category);$("refine").classList.add("show");const sc=document.querySelector(".podcast-scene");if(sc)sc.classList.add("live")}));

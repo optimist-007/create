@@ -5,6 +5,7 @@ Rooms: Home (index.html), Reviews (reviews.html, only the reviews), Travel (trav
 The front page is a taster: it shows only the two newest trips, the two newest recipes that have a front_photo and the two newest reviews, each with a link to its own page for the rest. To change how many, edit SHOW in index.html. The "About me" words are in index.html and use only what the author has written elsewhere on the site. The small "Latest" spot shows the two newest things by their "added" date, so give every new review, trip, recipe, episode and thought one: "added": "2026-12-29".
 
 Links shared in chats show assets/share.jpg (share-travel.jpg and share-kitchen.jpg for those pages), set by the og: lines at the top of each page.
+Text sizes for every page are in assets/readable.css, and the Menu button on phones is assets/menu.js.
 The words live in content/*.json and the pictures in assets/.
 
 ## Adding a trip

@@ -15,8 +15,6 @@ a{color:inherit}
 .rooms nav a:hover{background:var(--soft)}
 .rooms nav a[aria-current]{background:var(--accent);color:var(--on-accent)}
 
-@media(max-width:480px){.rooms nav{gap:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.rooms nav a{flex:none;padding:0 7px;font-size:13px}}
-@media(max-width:385px){.rooms nav a{padding:0 4px}}
 
 .foot{border-top:1px solid var(--line);margin-top:72px;padding:32px 0 48px;font-size:15px;color:var(--muted)}
 .foot .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}

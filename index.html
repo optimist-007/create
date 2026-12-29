@@ -52,6 +52,21 @@
 .t0{--c:#c8324a;--t:#fff1e3;--a:#f2b84b}.t1{--c:#f2b84b;--t:#2a1a22;--a:#c8324a}.t2{--c:#1f6f6a;--t:#f3efe0;--a:#ff8a7a}
 .t3{--c:#5a2e58;--t:#ffe7d1;--a:#f2a65a}.t4{--c:#24396e;--t:#f1ecdf;--a:#f2b84b}.t5{--c:#e0703a;--t:#22161c;--a:#fff1e3}
 
+/* What would you like today? Three big doors into the site */
+.picks{padding-block:8px 48px}
+.picks h2{margin-bottom:22px}
+.pick-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.pick-row a{overflow:hidden;border:2px solid var(--line);border-radius:16px;background:#1e141a;text-decoration:none;transition:transform .25s,border-color .25s}
+.pick-row a:hover{transform:translateY(-6px);border-color:var(--accent)}
+.pick-row img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.pick-row span{display:block;padding:16px 20px 20px;color:var(--muted);font-size:1.125rem;line-height:1.4}
+.pick-row b{display:block;color:var(--ink);font:400 clamp(26px,2.6vw,34px)/1.15 var(--title);margin-bottom:4px}
+@media(max-width:760px){.picks{padding-block:8px 36px}.pick-row{grid-template-columns:minmax(0,1fr);gap:14px}.pick-row a{display:grid;grid-template-columns:42% minmax(0,1fr);align-items:center}.pick-row a{min-height:124px}.pick-row img{align-self:stretch;height:0;min-height:100%;aspect-ratio:auto}#latest a{width:100%;flex-direction:column;align-items:flex-start;gap:0}.pick-row span{padding:12px 16px;font-size:1.0625rem}
+ .hero .wrap{gap:20px;padding-block:20px 24px}.sign{padding:22px 24px}.sign .go{margin:16px 4px 0 0;padding:0 14px}
+ .head{margin-top:48px}.stubcard{padding:16px 22px}.lately{gap:12px}
+ /* Phones show one trip and one review, to keep this page short */
+ .trips a+a,#grid .card+.card{display:none}}
+
 /* Lines that stayed */
 .lines{background:var(--accent);color:var(--on-accent)}
 .lines .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px 28px;align-items:center;padding-block:28px}
@@ -144,7 +159,7 @@ dialog::backdrop{background:transparent}
 
 @media(max-width:760px){
  .hero .wrap{grid-template-columns:minmax(0,1fr);padding-block:32px}
- .projector{order:-1;max-width:420px}
+ .projector{order:-1;max-width:225px}
  dialog{padding:12px 8px}
  .stub{padding:20px 18px 26px}
  .stub .head{grid-template-columns:72px minmax(0,1fr);gap:14px}
@@ -153,11 +168,13 @@ dialog::backdrop{background:transparent}
 </style>
 <script src="assets/covers.js"></script>
 <script src="assets/lively.js" defer></script>
+<link rel="stylesheet" href="assets/readable.css">
+<script src="assets/menu.js" defer></script>
 </head>
 <body>
 <header class="rooms"><div class="wrap">
  <a class="brand" href="index.html">Creative side</a>
- <nav aria-label="Rooms"><a href="index.html" aria-current="page">Home</a><a href="reviews.html">Reviews</a><a href="travel.html">Travel</a><a href="podcast.html">Podcast</a><a href="kitchen.html">Kitchen</a><a href="thoughts.html">Thoughts</a></nav>
+ <button class="menu-btn" type="button" aria-expanded="false" aria-controls="rooms-nav"><i aria-hidden="true"></i><span>Menu</span></button><nav id="rooms-nav" aria-label="Rooms"><a href="index.html" aria-current="page">Home</a><a href="reviews.html">Reviews</a><a href="travel.html">Travel</a><a href="podcast.html">Podcast</a><a href="kitchen.html">Kitchen</a><a href="thoughts.html">Thoughts</a></nav>
 </div></header>
 
 <main>
@@ -167,7 +184,7 @@ dialog::backdrop{background:transparent}
   <small>Now showing</small>
   <h1>What stays with me.</h1>
   <p>Notes on films, books and the stories that stay with me even after the final scene or last page.</p>
-  <a class="go" href="#wall">Take a seat</a><button class="go alt" id="surprise" type="button">Surprise me</button>
+  <a class="go" href="reviews.html">Read my reviews</a><button class="go alt" id="surprise" type="button">Surprise me</button>
   <span class="bulbs end" aria-hidden="true"></span>
  </div>
  <div class="projector" aria-hidden="true">
@@ -202,6 +219,15 @@ dialog::backdrop{background:transparent}
  <text x="350" y="431" text-anchor="middle" font-family="DM Sans,system-ui,sans-serif" font-size="14" font-weight="700" letter-spacing="2" fill="#1b1016">ADMIT ONE</text></g>
 </svg></div>
 </div></section>
+
+<section class="picks wrap" aria-labelledby="picks-h">
+ <h2 id="picks-h">What would you like today?</h2>
+ <div class="pick-row">
+  <a href="reviews.html"><img src="assets/pick-reviews.jpg" alt=""><span><b>Watch or read</b>Film and book reviews</span></a>
+  <a href="travel.html"><img src="assets/goa-1.jpg" alt=""><span><b>Travel</b>Stories from my trips</span></a>
+  <a href="kitchen.html"><img src="assets/front-chowdi.jpg" alt=""><span><b>Cook</b>Recipes with videos</span></a>
+ </div>
+</section>
 
 <section class="lines" aria-label="Lines that stayed"><div class="wrap"><small>Lines that stayed</small><figure id="line"></figure><div class="flip"><button type="button" id="prev" aria-label="Previous line">‹</button><button type="button" id="next" aria-label="Next line">›</button></div></div></section>
 

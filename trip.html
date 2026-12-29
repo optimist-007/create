@@ -29,11 +29,13 @@ body{background:var(--bg);color:var(--ink);font-family:var(--body)}
 @media(min-width:761px){.letter .air:has(figcaption){grid-template-columns:minmax(0,1.15fr) 1px minmax(0,1fr)}}
 @media(max-width:760px){.snap figcaption{font-size:15px;margin:0 -4px}}
 </style>
+<link rel="stylesheet" href="assets/readable.css">
+<script src="assets/menu.js" defer></script>
 </head>
 <body>
 <header class="rooms"><div class="wrap">
  <a class="brand" href="index.html">Creative side</a>
- <nav aria-label="Rooms"><a href="index.html">Home</a><a href="reviews.html">Reviews</a><a href="travel.html" aria-current="page">Travel</a><a href="podcast.html">Podcast</a><a href="kitchen.html">Kitchen</a><a href="thoughts.html">Thoughts</a></nav>
+ <button class="menu-btn" type="button" aria-expanded="false" aria-controls="rooms-nav"><i aria-hidden="true"></i><span>Menu</span></button><nav id="rooms-nav" aria-label="Rooms"><a href="index.html">Home</a><a href="reviews.html">Reviews</a><a href="travel.html" aria-current="page">Travel</a><a href="podcast.html">Podcast</a><a href="kitchen.html">Kitchen</a><a href="thoughts.html">Thoughts</a></nav>
 </div></header>
 
 <main class="wrap" id="root"><p class="empty" style="margin-top:40px">Sorting the postcards…</p></main>
