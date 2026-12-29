@@ -25,7 +25,7 @@
 .sign small{display:block;color:var(--accent);font-size:15px;margin-bottom:6px}
 .sign h1{font:400 clamp(40px,6.6vw,76px)/1.02 var(--title);margin:0}
 .sign p{color:var(--muted);margin:16px 0 0;max-width:46ch}
-.sign .go{display:inline-flex;align-items:center;min-height:44px;margin-top:20px;padding:0 20px;border-radius:999px;background:var(--red);color:#fff;text-decoration:none;font-weight:700}
+.sign .go{display:inline-flex;align-items:center;min-height:44px;margin-top:20px;padding:0 20px;border-radius:999px;background:var(--red);color:#fff;border:0;cursor:pointer;font:700 1.0625rem/1.2 var(--body)}
 .projector{display:block;width:100%;max-width:540px;margin:0 auto;padding:0;border:0;background:none;color:inherit}
 .projector svg{display:block;width:100%;height:auto}
 .projector .spin{transform-box:fill-box;transform-origin:center;animation:hpSpin 10s linear infinite}
@@ -36,7 +36,6 @@
 @keyframes hpSpin{to{transform:rotate(360deg)}}
 @keyframes hpBeam{from{opacity:.7}to{opacity:1}}
 @keyframes hpDust{0%{transform:translate(0,0);opacity:0}20%{opacity:.8}100%{transform:translate(40px,-70px);opacity:0}}
-.sign .alt{background:transparent;border:2px solid var(--accent);color:var(--accent);margin-left:8px;cursor:pointer;font:inherit;font-weight:700}
 
 /* Covers: each one drawn by the page (assets/covers.js), no outside images */
 .cov{position:relative;display:flex;flex-direction:column;gap:8px;aspect-ratio:2/3;padding:16px 16px 18px;background:var(--c);background:linear-gradient(165deg,color-mix(in srgb,var(--c),#fff 14%),var(--c) 55%,color-mix(in srgb,var(--c),#000 22%));color:var(--t);overflow:hidden;font-size:22px;text-align:left}
@@ -63,9 +62,7 @@
 .pick-row b{display:block;color:var(--ink);font:400 clamp(26px,2.6vw,34px)/1.15 var(--title);margin-bottom:4px}
 @media(max-width:760px){.picks{padding-block:8px 36px}.pick-row{grid-template-columns:minmax(0,1fr);gap:14px}.pick-row a{display:grid;grid-template-columns:42% minmax(0,1fr);align-items:center}.pick-row a{min-height:124px}.pick-row img{align-self:stretch;height:0;min-height:100%;aspect-ratio:auto}#latest a{width:100%;flex-direction:column;align-items:flex-start;gap:0}.pick-row span{padding:12px 16px;font-size:1.0625rem}
  .hero .wrap{gap:20px;padding-block:20px 24px}.sign{padding:22px 24px}.sign .go{margin:16px 4px 0 0;padding:0 14px}
- .head{margin-top:48px}
- /* Phones show one trip and one review, to keep this page short */
- .trips a+a,#grid .card+.card{display:none}}
+}
 
 /* Lines that stayed */
 .lines{background:var(--accent);color:var(--on-accent)}
@@ -95,44 +92,10 @@
 .about a{color:#8a3247;font-weight:700}
 @media(max-width:760px){.about{grid-template-columns:minmax(0,1fr)}.about h2{padding:22px 22px 18px;border-right:0;border-bottom:3px dashed #c9b6ae;justify-items:start;text-align:left}.about div{padding:20px 22px 24px}}
 
-/* Also showing: the travel stories and recipes, on the front page */
-.also .head a{color:var(--accent);font-weight:700;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
-.also .head a:hover{text-decoration:underline}
-.trips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
-.dishes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
-.trips a,.dishes a{display:block;overflow:hidden;border-radius:14px;background:#1e141a;border:1px solid var(--line);text-decoration:none;transition:transform .25s}
-.trips a:hover,.dishes a:hover{transform:translateY(-6px)}
-.trips .shot{position:relative;display:block;aspect-ratio:16/9;overflow:hidden}
-.trips img,.dishes img{width:100%;height:100%;object-fit:cover}
-.trips .greet{position:absolute;inset:auto 0 0;padding:56px 20px 16px;background:linear-gradient(transparent,rgba(12,6,10,.88));color:#fff}
-.trips .greet small{display:block;font-weight:700;color:var(--accent)}
-.trips .greet b{display:block;font:400 clamp(24px,2.8vw,36px)/1.1 var(--title)}
-.also .txt{display:block;padding:16px 20px 18px}
-.also h3{margin:0;font:400 22px/1.2 var(--title)}
-.also p{margin:0}
-.also .txt p{margin-top:8px;color:var(--muted);font-size:15px;line-height:1.55;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
-.also .head p{margin-top:8px}
-.dishes img{aspect-ratio:16/9;height:auto}
-.dishes .txt small{color:var(--accent);font-weight:700;font-size:14px}
-.dishes h3{font-size:20px;margin-top:2px}
-@media(max-width:620px){.trips{grid-template-columns:minmax(0,1fr);gap:14px}.dishes{gap:14px}.dishes img{aspect-ratio:4/3}.dishes .txt{padding:12px 14px 14px}.dishes h3{font-size:18px}.trips .txt p{-webkit-line-clamp:2}}
-
-/* The wall */
-.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin:64px 0 24px}
 h2{font:400 clamp(32px,4.6vw,52px)/1.05 var(--title);margin:0}
-.head p{margin:8px 0 0;color:var(--muted)}
-.wall{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px}
-.card{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:104px minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:18px;row-gap:8px;align-items:start;padding:16px;border-radius:14px;background:#1e141a;border:1px solid var(--line)}
-.card:focus-visible{outline:3px solid var(--accent);outline-offset:6px;border-radius:12px}
-.card .pic{grid-row:1/span 3;position:relative;display:block;border-radius:8px;overflow:hidden;isolation:isolate;box-shadow:0 18px 40px rgba(0,0,0,.45);transition:transform .25s}
-.card:hover .pic{transform:translateY(-6px)}
-.card h3{margin:0;font:400 22px/1.15 var(--title)}
-.card .more{align-self:end}
 .thumb .cov{font-size:13px;padding:8px 8px 10px;gap:4px}
 .thumb .cov small,.thumb .cov b,.thumb .cov em{display:none}
 .thumb .cov:after{inset:5px}
-.card p{margin:0;color:var(--muted);font-size:15px;line-height:1.55}
-.card .more{color:var(--accent);font-size:14px;font-weight:700}
 
 /* Ticket dialog */
 dialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:28px 12px;border:0;box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;background:rgba(8,5,7,.86);color:var(--ink)}
@@ -155,7 +118,6 @@ dialog::backdrop{background:transparent}
  dialog{padding:12px 8px}
  .stub{padding:20px 18px 26px}
  .stub .head{grid-template-columns:72px minmax(0,1fr);gap:14px}
- .card{grid-template-columns:84px minmax(0,1fr);padding:14px;column-gap:14px}
 }
 </style>
 <script src="assets/covers.js"></script>
@@ -176,7 +138,7 @@ dialog::backdrop{background:transparent}
   <small>Now showing</small>
   <h1>What stays with me.</h1>
   <p>Notes on films, books and the stories that stay with me even after the final scene or last page.</p>
-  <a class="go" href="reviews.html">Read my reviews</a><button class="go alt" id="surprise" type="button">Surprise me</button>
+  <button class="go" id="surprise" type="button">Surprise me</button>
   <span class="bulbs end" aria-hidden="true"></span>
  </div>
  <div class="projector" aria-hidden="true">
@@ -191,8 +153,7 @@ dialog::backdrop{background:transparent}
 <polygon class="beam" points="250,292 302,30 538,30 538,176 252,312" fill="url(#hpBeam)"/>
 <g class="dust" fill="#fff3dc"><circle cx="300" cy="230" r="2"/><circle cx="360" cy="180" r="1.6"/><circle cx="420" cy="140" r="2.2"/><circle cx="330" cy="150" r="1.4"/><circle cx="470" cy="110" r="1.8"/></g>
 <rect x="302" y="30" width="236" height="146" rx="4" fill="url(#hpScreen)"/>
-<text id="screenText" x="420" y="112" text-anchor="middle" font-family="Abril Fatface,Georgia,serif" font-size="19" fill="#2a1a22">Tonight&#8217;s show</text>
-<text x="420" y="150" text-anchor="middle" font-family="DM Sans,system-ui,sans-serif" font-size="12" font-weight="700" letter-spacing="3" fill="#8a3247">NOW SHOWING</text>
+<text id="screenText" x="420" y="118" text-anchor="middle" font-family="Abril Fatface,Georgia,serif" font-size="19" fill="#2a1a22">Tonight&#8217;s show</text>
 <path d="M95 215C130 260 175 262 190 225" stroke="#5a4048" stroke-width="5" fill="none"/>
 <path d="M95 215Q80 270 120 282" stroke="#5a4048" stroke-width="5" fill="none"/><path d="M190 225Q210 262 190 282" stroke="#5a4048" stroke-width="5" fill="none"/>
 <g class="spin"><circle cx="95" cy="215" r="55" fill="#1d1219" stroke="#f2b84b" stroke-width="4"/><circle cx="125.2" cy="215.0" r="11" fill="#2a1520"/><circle cx="104.3" cy="243.8" r="11" fill="#2a1520"/><circle cx="70.5" cy="232.8" r="11" fill="#2a1520"/><circle cx="70.5" cy="197.2" r="11" fill="#2a1520"/><circle cx="104.3" cy="186.2" r="11" fill="#2a1520"/><circle cx="95" cy="215" r="9" fill="#f2b84b"/></g>
@@ -234,23 +195,6 @@ dialog::backdrop{background:transparent}
   </div>
  </section>
 
- <section class="also" id="trips-section">
-  <div class="head"><div><h2>Postcards from my trips</h2><p>The places I have been, and what they left with me.</p></div><a href="travel.html">All travel stories →</a></div>
-  <div class="trips" id="trips"></div>
- </section>
-
- <section class="also" id="dishes-section">
-  <div class="head"><div><h2>From my kitchen</h2><p>Every recipe comes with its video.</p></div><a href="kitchen.html">All recipes →</a></div>
-  <div class="dishes" id="dishes"></div>
- </section>
-
- <section class="also" id="wall-section">
-  <div class="head">
-   <div><h2 id="wall">From the poster wall</h2><p>Tap a poster to read the review.</p></div><a href="reviews.html">All reviews →</a>
-  </div>
-  <div class="wall" id="grid"><p class="empty">Loading the reviews…</p></div>
- </section>
-
 </div>
 </main>
 
@@ -265,24 +209,16 @@ dialog::backdrop{background:transparent}
 {
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const paras=s=>String(s||'').split(/\n\s*\n/).map(p=>'<p>'+esc(p.trim())+'</p>').join('');
-const grid=document.getElementById('grid'),dlg=document.getElementById('dlg'),ticket=document.getElementById('ticket');
+const dlg=document.getElementById('dlg'),ticket=document.getElementById('ticket');
 let all=[];
-const SHOW=2; /* how many of each to show here; the rest are on their own pages */
 function cover(r,i){return window.coverHTML(r,i,esc);}
 
-function draw(){
-  const list=all.map((r,i)=>[r,i]).slice(-SHOW).reverse();
-  grid.innerHTML=list.length?list.map(([r,i])=>
-   '<button class="card" type="button" data-i="'+i+'"><span class="pic thumb">'+cover(r,i)+'</span><h3>'+esc(r.title)+'</h3><p>'+esc(r.excerpt||r.review)+'</p><span class="more">Read the full review →</span></button>').join('')
-   :'<p class="empty">Nothing here yet.</p>';
-}
 function open(i){
   const r=all[i];
   ticket.innerHTML='<button class="close" type="button" aria-label="Close">×</button><div class="stub"><div class="head"><span class="pic thumb">'+cover(r,i)+'</span><div><small>'+esc(r.type)+' · '+esc(r.year)+'</small><h3>'+esc(r.title)+'</h3></div></div>'+paras(r.review)+(r.quote?'<blockquote>“'+esc(r.quote.replace(/^"|"$/g,''))+'”</blockquote>':'')+'</div>';
   dlg.showModal();
   dlg.scrollTop=0;
 }
-grid.addEventListener('click',e=>{const b=e.target.closest('.card');if(b)open(+b.dataset.i)});
 let lastPick=-1;
 function surprise(){
   if(!all.length)return;
@@ -294,13 +230,7 @@ function surprise(){
 document.getElementById('surprise').addEventListener('click',surprise);
 dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('.close'))dlg.close()});
 
-/* The newest are last in their files, so they are shown first here */
 const load=u=>fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()});
-const fill=(id,html)=>{if(html)document.getElementById(id).innerHTML=html;else document.getElementById(id+'-section').hidden=true};
-load('content/travel.json').then(d=>fill('trips',(d.trips||[]).slice(-SHOW).reverse().map(t=>
-  '<a href="trip.html#'+esc(t.slug)+'"><span class="shot"><img src="'+esc(t.cover)+'" alt=""><span class="greet"><small>Greetings from</small><b>'+esc(t.greeting||(t.stops||[]).map(s=>s.place).filter(Boolean).join(' · ')||t.title)+'</b></span></span><span class="txt"><h3>'+esc(t.title)+'</h3><p>'+esc(t.summary)+'</p></span></a>').join(''))).catch(()=>fill('trips',''));
-load('content/kitchen.json').then(d=>fill('dishes',(d.recipes||[]).filter(r=>r.front_photo&&!r.demo).slice(-SHOW).reverse().map(r=>
-  '<a href="kitchen.html#'+esc(encodeURIComponent(r.title))+'"><img src="'+esc(r.front_photo)+'" alt="" loading="lazy"><span class="txt"><small>'+esc(r.time)+'</small><h3>'+esc(r.title)+'</h3></span></a>').join(''))).catch(()=>fill('dishes',''));
 
 /* Latest: reads the "added" date of every entry and shows the two newest, one of each kind */
 const KINDS=[['reviews','reviews','Review',r=>r.title,()=>'reviews.html'],['travel','trips','Trip',t=>t.title,t=>'trip.html#'+t.slug],
@@ -318,14 +248,14 @@ Promise.all(KINDS.map(([file,key,kind,name,href])=>load('content/'+file+'.json')
 });
 
 fetch('content/reviews.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
-  all=d.reviews||[];draw();
+  all=d.reviews||[];
   const lines=d.lines||[];let li=0;
   const showLine=()=>{const x=lines[li];document.getElementById('line').innerHTML=x?'<blockquote>“'+esc(x.line)+'”</blockquote><figcaption>'+esc(x.from)+'</figcaption>':''};
   showLine();
   document.getElementById('prev').onclick=()=>{li=(li-1+lines.length)%lines.length;showLine()};
   document.getElementById('next').onclick=()=>{li=(li+1)%lines.length;showLine()};
   if(lines.length<2)document.querySelector('.flip').hidden=true;
-}).catch(()=>{grid.innerHTML='<p class="empty">The reviews could not load just now.</p>'});
+}).catch(()=>{});
 }
 </script>
 </body>
